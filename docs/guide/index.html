@@ -1,75 +1,85 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Afterglow user guide</title>
-<meta name="description" content="How to use Afterglow for Windows: shortcuts, the glow, lyrics, displays, YouTube, connecting Spotify, and fixes for common problems.">
+<title>Coverglow user guide</title>
+<meta name="description" content="How to use Coverglow for Windows: shortcuts, the glow, lyrics, displays, YouTube, connecting Spotify, and fixes for common problems.">
 <link rel="icon" href="../img/icon.png">
 <style>
 @font-face{font-family:Outfit;src:url(../outfit.ttf);font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#0c0b12;--card:#17151f;--line:#ffffff1f;--ink:#f3f2f8;--dim:#b3b0c2;--pink:#ff7dbb;--a:#ff4a90;--b:#14a0c8}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+@property --a{syntax:"<color>";inherits:true;initial-value:#ff4a90}@property --b{syntax:"<color>";inherits:true;initial-value:#14a0c8}
+:root{color-scheme:dark;--bg:#000;--card:#0e0e11;--card2:#18181c;--line:#ffffff1c;--ink:#f6f6f8;--dim:#a6a6b0;--a:#ff4a90;--b:#14a0c8;--pink:color-mix(in oklab,var(--a) 72%,#fff);transition:--a .6s,--b .6s}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.btn,.brand{font-family:Outfit,"Segoe UI",system-ui,sans-serif}
-h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:650;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:620;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-h3{font-size:19px;line-height:1.3;font-weight:600;margin:0 0 4px}p{margin:0 0 14px;max-width:64ch}
-a{color:var(--pink)}img{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1200px;margin:auto}.lead{color:var(--dim);font-size:18px}.small{font-size:14px;color:var(--dim)}
-header{position:absolute;inset:0 0 auto;z-index:2;padding:14px max(5vw,18px)}header .in{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:650;color:#fff;text-decoration:none;margin-right:auto}.brand img{width:36px}
-nav{display:flex;gap:0 20px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:15.5px}nav a:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:26px;background:#fff;color:#0c0b12;font-weight:650;font-size:18px;text-decoration:none}.btn:hover{background:var(--pink)}
-.hero{padding-top:112px;background:radial-gradient(75% 80% at 68% 42%,color-mix(in oklab,var(--a) 58%,var(--bg)),color-mix(in oklab,var(--b) 32%,var(--bg)) 52%,var(--bg) 88%)}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}.hero .lead{color:#dedbe9}.hero .small{margin-top:14px;color:#d3cfdf}
-.screen{position:relative;aspect-ratio:16/9.6;border-radius:16px;border:9px solid #08070c;background:linear-gradient(150deg,var(--b),var(--a) 90%);overflow:hidden;box-shadow:0 0 0 1px #ffffff26,0 30px 60px #0009}
-.screen::before{content:"";position:absolute;inset:5.5%  4%;background:#100e18;border-radius:20px;filter:blur(20px)}
-.win{position:absolute;left:9%;top:14%;width:35%;aspect-ratio:.82;background:color-mix(in oklab,var(--b) 26%,#121019);border-radius:12px;padding:3%;box-shadow:0 14px 34px #000a;text-align:center;font-size:clamp(9px,1.1vw,14px);line-height:1.35}
-.win svg{width:100%;border-radius:8px;display:block;margin-bottom:6%}.win b{display:block;font-family:Outfit,sans-serif;font-size:1.25em}.win i{font-style:normal;color:#cfcbdc}
+h1,h2,h3,.btn,.brand,header nav a{font-family:Outfit,"Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(42px,7.4vw,96px);line-height:.96;font-weight:760;letter-spacing:-.045em;margin:0 0 22px;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px);line-height:1;font-weight:740;letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:620;letter-spacing:-.01em;margin:0 0 4px}p{margin:0 0 14px;max-width:60ch}
+a{color:var(--pink)}img,video{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.band{padding:clamp(40px,5.6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}.lead{color:var(--dim);font-size:18.5px;max-width:52ch}.small{font-size:14px;color:var(--dim)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4.5vw,60px)}
+/* The edges of the page glow the way the app makes a screen glow */
+.edge{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.5;will-change:opacity;background:linear-gradient(150deg,var(--b),var(--a) 90%);--w:clamp(12px,3.4vw,54px);-webkit-mask:linear-gradient(90deg,#000,#0005 calc(var(--w)*.4),#0000 var(--w) calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000),linear-gradient(#0000 calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000);mask:linear-gradient(90deg,#000,#0005 calc(var(--w)*.4),#0000 var(--w) calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000),linear-gradient(#0000 calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000)}
+header{position:sticky;top:0;z-index:5;background:#000000d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}header .in{max-width:none;display:flex;align-items:stretch;height:64px;padding-left:max(2.4vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.02em;color:#fff;text-decoration:none;margin-right:auto}.brand img{width:34px}
+header nav{display:flex}header nav a{display:flex;align-items:center;color:var(--ink);text-decoration:none;padding:0 26px;font-size:16px;font-weight:500;border-left:1px solid var(--line)}header nav a:hover{background:#ffffff14}header nav a:last-child{background:#fff;color:#000;font-weight:650;padding:0 34px}header nav a:last-child:hover{background:var(--pink)}header a:focus-visible{outline-offset:-4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:27px;border:1px solid #fff;background:#fff;color:#000;font-weight:650;font-size:18px;text-decoration:none}.btn:hover{background:var(--pink);border-color:var(--pink)}
+.btn.dark{background:var(--card2);color:#fff;border-color:#ffffff30}.btn.dark:hover{background:#2b2b31}
+.row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hero{padding-top:clamp(44px,6vw,84px);text-align:center;overflow:clip}.hero h1{max-width:12ch;margin-inline:auto}.hero p{margin-inline:auto}.hero .row{margin:28px 0 14px}
+.mon{position:relative;max-width:1060px;margin:clamp(40px,6vw,76px) auto 0}
+.halo{position:absolute;inset:-14% -4% -10%;border-radius:50%;background:radial-gradient(closest-side,var(--a),color-mix(in srgb,var(--a) 30%,transparent) 62%,transparent),radial-gradient(closest-side at 32% 45%,var(--b),color-mix(in srgb,var(--b) 24%,transparent) 60%,transparent);opacity:calc(.28 + .5*var(--l,.3));pointer-events:none}
+.screen{position:relative;container-type:inline-size;aspect-ratio:16/9;border-radius:22px;border:clamp(6px,1vw,12px) solid #09090b;background:linear-gradient(150deg,var(--b),var(--a) 90%);overflow:hidden;box-shadow:0 0 0 1px #ffffff30}
+.screen::before{content:"";position:absolute;inset:5.5% 4%;background:#060608;border-radius:20px;filter:blur(24px);transform:scale(calc(1.03 - .1*var(--l,.3)))}
+.win{position:absolute;left:9%;top:11%;width:34%;background:color-mix(in oklab,var(--b) 24%,#0c0c10);border-radius:1.4cqw;padding:2.2cqw;box-shadow:0 14px 34px #000a;font-size:max(9px,1.35cqw);line-height:1.35}
+.win svg{width:100%;border-radius:.8cqw;display:block;margin-bottom:6%}.win b{display:block;font-family:Outfit,sans-serif;font-size:1.3em}.win i{font-style:normal;color:#d0d0da}
 .line{height:3px;border-radius:2px;background:linear-gradient(90deg,#fff var(--t,42%),#ffffff40 var(--t,42%));margin-top:7%}
-.words{position:absolute;right:8%;top:30%;width:42%;font:600 clamp(15px,2.5vw,33px)/1.25 Outfit,sans-serif;color:#ffffff70}.words em{font-style:normal;color:#fff}.words mark{background:#fff;color:#111;padding:0 .15em}
-.screen::before{transform:scale(calc(1.03 - .1*var(--l,.3)))}.halo{position:absolute;inset:-9% max(-7%,-4vw) 8%;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:calc(.1 + .45*var(--l,.3));pointer-events:none}.mon{position:relative}
-.solo .words{display:none}.solo .win{left:32.5%}
-.play{gap:10px;border:0;cursor:pointer}.play svg{width:18px;height:18px;fill:currentColor}.demo{display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;margin-top:22px}.demo p{margin:0;max-width:46ch}.hero .demo .small{margin:0}.demo a{color:#ffb3d8}
-.stand{height:26px;width:20%;margin:auto;background:linear-gradient(#08070c,#1c1926);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
-.desk{height:7px;border-radius:4px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--a) 60%,#2a2636) 30% 70%,transparent)}
-.pick{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}.pick button{width:56px;height:56px;padding:0;border:2px solid #ffffff40;border-radius:12px;overflow:hidden;background:none;cursor:pointer}.pick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}.pick svg{display:block;width:100%;height:100%}.pick span{width:100%;text-align:center}
-.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}figure{margin:0}figure img,figure video{display:block;width:100%;height:auto;border-radius:16px}figcaption{padding-top:8px;color:var(--dim);font-size:15px}
-.cov{background:#17102b}.cov .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-dl{margin:26px 0 0;display:grid;gap:18px}dt{font:600 19px/1.3 Outfit,sans-serif}dd{margin:2px 0 0;color:var(--dim)}
-.get{background:var(--pink);color:#1b0713}.get a:not(.btn){color:#1b0713}.get .btn{background:#1b0713;color:#fff}.get .btn:hover{background:#000}.get .small,.get .lead{color:#3d1029}
-ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:20px}ol li{counter-increment:n;position:relative;padding-left:56px}ol li::before{content:counter(n);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:#1b0713;color:#fff;display:grid;place-items:center;font:600 18px Outfit,sans-serif}
-table{width:100%;border-collapse:collapse;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{color:var(--dim);font-size:14px}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:30px 0 26px}.notes h3 small{display:block;color:var(--dim);font-size:15px;font-weight:500}.notes ul{margin:10px 0 0;padding-left:18px;color:var(--dim)}.notes li{margin-bottom:8px}.notes li::marker{color:var(--pink)}
-details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font:600 18px/1.35 Outfit,sans-serif}details p{color:var(--dim)}
-.give{background:radial-gradient(70% 150% at 80% 50%,color-mix(in oklab,var(--a) 50%,var(--bg)),color-mix(in oklab,var(--b) 24%,var(--bg)) 60%,var(--bg))}.give .lead{color:#dedbe9}
-code{background:#ffffff14;border-radius:6px;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}
-footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{font-weight:600}
-@media(max-width:900px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.words{font-size:3.6vw}.win{font-size:1.6vw}}
-@media(max-width:640px){.demo{text-align:center}.lyr,.cov .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}header nav{width:100%;justify-content:space-between;gap:0 10px}.hero{padding-top:128px}.win{font-size:9px}.screen{border-width:6px}.screen::before{filter:blur(12px)}table{font-size:14.5px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.words{position:absolute;right:7%;top:26%;width:43%;text-align:left;font:720 5.4cqw/1.12 Outfit,sans-serif;letter-spacing:-.03em;color:#ffffff66}.words em{font-style:normal;color:#fff}.words mark{background:#fff;color:#000;padding:0 .12em}
+.solo .words{display:none}.solo .win{left:33%}
+.play{gap:10px;cursor:pointer}.play svg{width:18px;height:18px;fill:currentColor}
+.bar{position:relative;display:flex;align-items:center;justify-content:center;gap:16px 26px;flex-wrap:wrap;margin-top:28px}.bar .small{margin:0}
+.pick{display:flex;gap:10px}.pick button{width:54px;height:54px;padding:0;border:2px solid #ffffff40;border-radius:14px;overflow:hidden;background:none;cursor:pointer}.pick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}.pick svg{display:block;width:100%;height:100%}
+figure{margin:0}figcaption{padding-top:12px;color:var(--dim);font-size:15px}
+.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(30px,4vw,54px)}.lyr figure{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.lyr video{width:100%}.lyr figcaption{padding:18px 22px 22px}.lyr b{display:block;font:620 19px/1.3 Outfit,sans-serif;color:var(--ink)}
+.split{position:relative;aspect-ratio:2/1;border-radius:28px;overflow:hidden;margin-top:clamp(30px,4vw,54px);background:var(--card)}.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--e)) 0 var(--s));transition:clip-path .55s cubic-bezier(.3,.8,.3,1)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tabs button{flex:1 1 130px;min-height:52px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 17px Outfit,sans-serif;cursor:pointer}.tabs button:hover{background:var(--card2)}.tabs button[aria-pressed=true]{background:#fff;color:#000}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.shot{margin-top:clamp(30px,4vw,54px)}.shot img{width:100%;border-radius:28px;border:1px solid var(--line)}
+dl{margin:30px 0 0;display:grid;gap:20px}dt{font:620 19px/1.3 Outfit,sans-serif}dd{margin:4px 0 0;color:var(--dim)}.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.four div{border-top:1px solid #ffffff3d;padding-top:16px}
+ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:12px}ol li{counter-increment:n;position:relative;padding-left:56px}ol li::before{content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#000;display:grid;place-items:center;font:700 17px Outfit,sans-serif}
+#download ol li{background:var(--card2);border-radius:18px;padding:20px 22px 20px 76px;color:var(--dim)}#download ol li::before{left:22px;top:20px}#download h3,#download b{color:var(--ink)}#download h2{font-size:clamp(32px,4.2vw,52px)}
+table{width:100%;border-collapse:collapse;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{color:var(--dim);font-size:14px;padding-block:8px}td{color:var(--dim)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:30px 0 26px}.notes h3 small{display:block;color:var(--pink);font-size:15px;font-weight:600}.notes ul{margin:10px 0 0;padding-left:18px;color:var(--dim)}.notes li{margin-bottom:8px}.notes li::marker{color:var(--pink)}
+details{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:10px;padding:0 22px}summary{cursor:pointer;padding:18px 0;font:600 18px/1.35 Outfit,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:9px;height:9px;margin:5px 4px 0;border:solid var(--pink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}[open]>summary::after{transform:translateY(5px) rotate(225deg)}details p{color:var(--dim);margin-bottom:18px}
+.end{text-align:center;position:relative;overflow:hidden;background:radial-gradient(70% 110% at 50% 115%,color-mix(in oklab,var(--a) 62%,#000),color-mix(in oklab,var(--b) 30%,#000) 55%,var(--card))}.end p{margin-inline:auto}.end .lead{color:#d6d6de}
+code{background:#ffffff1c;border-radius:6px;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}
+footer.band{border-top:1px solid var(--line);padding-block:36px 40px}#preview{font-weight:600}
+.name{overflow:hidden;text-align:center;font:780 21vw/.8 Outfit,sans-serif;letter-spacing:-.055em;padding-top:4vw;margin-bottom:-3.6vw;background:linear-gradient(#ffffff2e,#ffffff00 82%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 #credits h3{color:var(--ink);font-size:16px}#credits:target h3{color:var(--pink)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.lyr,.four{grid-template-columns:repeat(2,minmax(0,1fr))}header nav a{padding:0 16px}header nav a:last-child{padding:0 20px}}
+@media(max-width:640px){header{position:relative}html{scroll-padding-top:20px}header .in{flex-wrap:wrap;height:auto;padding:0}.brand{padding:12px 18px}header nav{width:100%;border-top:1px solid var(--line)}header nav a,header nav a:last-child{flex:1 1 auto;justify-content:center;padding:13px 8px;font-size:15px}header nav a:first-child{border-left:0}.lyr{gap:10px}.lyr figure{border-radius:16px}.lyr figcaption{padding:12px 13px 15px;font-size:14px;line-height:1.45}.lyr b{font-size:16px}.split{aspect-ratio:1/1;border-radius:20px}.shot img{border-radius:14px}.panel{border-radius:22px}#download .panel{padding:26px 18px}.screen::before{filter:blur(12px)}.win{left:6%;top:9%;width:38%}.win i{display:none}.solo .win{left:31%}.words{width:45%;right:5%}table{font-size:14.5px}.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.split img{transition:none}}
 
 /* The guide and the patch notes */
-.top{padding:128px max(5vw,18px) 44px;background:radial-gradient(70% 160% at 72% 0,color-mix(in oklab,var(--a) 46%,var(--bg)),color-mix(in oklab,var(--b) 28%,var(--bg)) 55%,var(--bg) 92%)}.top .lead{color:#dedbe9;margin:0}
+.top{padding:clamp(44px,6vw,84px) max(5vw,18px) 40px;border-bottom:1px solid var(--line)}.top h1{font-size:clamp(42px,6vw,80px)}.top .lead{margin:0}
 .book{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:20px clamp(28px,5vw,72px)}
-.book details p{color:var(--ink)}.book h2{font-size:30px;margin:60px 0 14px}.book h2:first-child{margin-top:0}.book h3{font-size:18px;margin:24px 0 6px}.book ul,.book ol:not(.steps){list-style:revert;display:block;margin:0 0 16px;padding-left:22px}.book ol:not(.steps) li{padding:0}.book ol:not(.steps) li::before{content:none}.book li{margin:6px 0}.book li::marker{color:var(--pink)}
+.book details p,.book td{color:var(--ink)}.book h2{font-size:34px;letter-spacing:-.03em;margin:64px 0 14px}.book h2:first-child{margin-top:0}.book h3{font-size:18px;margin:24px 0 6px}.book ul,.book ol:not(.steps){list-style:revert;display:block;margin:0 0 16px;padding-left:22px}.book ol:not(.steps) li{padding:0}.book ol:not(.steps) li::before{content:none}.book li{margin:6px 0}.book li::marker{color:var(--pink)}
 .book .steps{gap:14px;margin:0 0 16px}.book .steps li{margin:0;padding-left:48px}.book .steps li::before{width:32px;height:32px;font-size:16px;background:var(--pink)}
 .book table{margin:4px 0 20px;font-size:15.5px}.book th{color:var(--dim);font-size:14px}.book td:first-child{width:36%}.book summary{font-size:17px;padding:14px 0}.book figure{margin:20px 0}.book .g{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets";font-size:17px;display:inline-block;width:32px;vertical-align:-2px}.other .g{display:none}
 .note{background:var(--card);border-radius:14px;padding:16px 20px;margin:18px 0}.note p:last-child{margin:0}kbd{font:600 13px/1 "Segoe UI",system-ui,sans-serif;display:inline-block;padding:5px 8px;border-radius:7px;background:#25242f;border:1px solid #ffffff2e;border-bottom-width:2px;white-space:nowrap}
-.toc{display:block;position:sticky;top:30px;align-self:start;max-height:calc(100vh - 60px);overflow:hidden auto;padding-left:12px;margin-left:-12px}.toc a{display:block;color:var(--dim);text-decoration:none;padding:7px 12px;margin-left:-12px;border-radius:9px;font-size:15.5px;line-height:1.4}.toc a:hover{color:#fff;background:#ffffff12}.toc a.on{color:#fff;font-weight:600}
+.toc{display:block;position:sticky;top:94px;align-self:start;max-height:calc(100vh - 124px);overflow:hidden auto;padding-left:12px;margin-left:-12px}.toc a{display:block;color:var(--dim);text-decoration:none;padding:7px 12px;margin-left:-12px;border-radius:9px;font-size:15.5px;line-height:1.4}.toc a:hover{color:#fff;background:#ffffff12}.toc a.on{color:#fff;font-weight:600}
 .versions .toc a{display:grid;grid-template-columns:62px minmax(0,1fr)}.versions h2{font-size:25px;margin:44px 0 12px}.versions h2 small{display:block;color:var(--pink);font-size:15.5px;font-weight:600;letter-spacing:0;margin-bottom:4px}.versions dl{margin:0;gap:12px}.versions dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 16px}.versions dt{font-size:15px;line-height:1.75;color:#ffb3d8}.versions dd{margin:0;color:var(--ink);max-width:66ch}
 @media(max-width:900px){.versions .toc{display:none}.book{grid-template-columns:minmax(0,1fr);gap:40px}.toc{position:static;max-height:none;padding:0;margin:0;columns:2;column-gap:24px}.toc a{margin-left:0;padding:9px 0;break-inside:avoid}}
-@media(max-width:640px){.top{padding-top:140px}.versions dl div{grid-template-columns:minmax(0,1fr);gap:0}.book h2{font-size:26px}}
+@media(max-width:640px){.versions dl div{grid-template-columns:minmax(0,1fr);gap:0}.book h2{font-size:26px}}
 </style></head><body>
-<header><div class="in"><a class="brand" data-home href="../"><img src="../img/icon.png" alt="">Afterglow</a><nav aria-label="Main"><a data-home href="../#features">Features</a><a data-page href="../guide/">User guide</a><a data-page href="../patch-notes/">Patch notes</a><a data-home href="../#download">Download</a></nav></div></header>
-<main id="top"><section class="top"><div class="in"><h1>User guide</h1><p class="lead">How everything in Afterglow works. The same guide comes with the app: press <kbd>F1</kbd> in the player.</p></div></section>
+<div class="edge" aria-hidden="true"></div>
+<header><div class="in"><a class="brand" data-home href="../"><img src="../img/icon.png" alt="">Coverglow</a><nav aria-label="Main"><a data-home href="../#features">Features</a><a data-page href="../guide/">User guide</a><a data-page href="../patch-notes/">Patch notes</a><a data-home href="../#download">Download</a></nav></div></header>
+<main id="top"><section class="top"><div class="in"><h1>User guide</h1><p class="lead">How everything in Coverglow works. The same guide comes with the app: press <kbd>F1</kbd> in the player.</p></div></section>
 <section class="band" style="padding-top:44px"><div class="in book "><nav class="toc" aria-label="Contents"><a href="#start">Getting started</a><a href="#keys">Shortcuts</a><a href="#player">The player</a><a href="#glow">The glow</a><a href="#lyrics">Lyrics in the player</a><a href="#float">Lyrics on the desktop</a><a href="#displays">Two or more displays</a><a href="#youtube">YouTube</a><a href="#connect">Connect Spotify</a><a href="#spotify">Playlists, search and queue</a><a href="#look">Covers and backgrounds</a><a href="#fix">Fixing problems</a><a href="#update">Updating and removing</a><a href="#privacy">Privacy</a></nav><article><h2 id="start">Getting started</h2>
 <ol class="steps">
-<li><b>Extract the zip, then run <code>Afterglow.exe</code>.</b> There’s nothing to install. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app isn’t signed by a registered publisher.</li>
+<li><b>Extract the zip, then run <code>Coverglow.exe</code>.</b> There’s nothing to install. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app isn’t signed by a registered publisher.</li>
 <li><b>Play a song in the Spotify app.</b> The glow and the player pick it up by themselves. You don’t need to sign in for this. To also see your playlists, <a href="#connect">connect Spotify</a>, which needs Premium.</li>
-<li><b>Find Afterglow in the tray,</b> next to the clock. It may be behind the small arrow. Click the icon for the player, or right-click it for the menu.</li>
+<li><b>Find Coverglow in the tray,</b> next to the clock. It may be behind the small arrow. Click the icon for the player, or right-click it for the menu.</li>
 </ol>
-<div class="note"><p>Closing the player doesn’t quit Afterglow: the glow and the desktop lyrics keep running. To quit, right-click the tray icon and choose <b>Quit Afterglow</b>.</p></div>
+<div class="note"><p>Closing the player doesn’t quit Coverglow: the glow and the desktop lyrics keep running. To quit, right-click the tray icon and choose <b>Quit Coverglow</b>.</p></div>
 
 <h2 id="keys">Shortcuts</h2>
 <table><tr><th>Do this</th><th>To</th></tr>
@@ -120,7 +130,7 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 <tr><td><b>Desktop</b></td><td>Everything about the floating lyrics</td></tr></table>
 <p><b>Basic</b> and <b>Native Design Notifications</b> have extra options: press <b>Customize</b>.</p>
 <h3>If the words are hard to read</h3>
-<p>Open <b>Colors</b> and choose a <b>Text background</b>: <b>See-through</b> or <b>Solid</b>, in any color. It puts a rounded shape behind each line. If your text color is too close to it, Afterglow makes the words lighter or darker. The phone screens keep their own cards.</p>
+<p>Open <b>Colors</b> and choose a <b>Text background</b>: <b>See-through</b> or <b>Solid</b>, in any color. It puts a rounded shape behind each line. If your text color is too close to it, Coverglow makes the words lighter or darker. The phone screens keep their own cards.</p>
 <h3>If the words are early or late</h3>
 <p>Press the green Spotify button at the top of the lyrics settings and use <b>−0.1</b> and <b>+0.1</b>. This often helps with Bluetooth headphones. The same place tells you whether synced lyrics were found.</p>
 <h3>Adding your own lyrics</h3>
@@ -142,7 +152,7 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 <p>In the lyrics settings, under <b>Desktop</b>, find <b>Click to edit</b>. Choose one, or turn it off:</p>
 <ul>
 <li><b>Double-click:</b> the usual one.</li>
-<li><b>Double right-click:</b> left clicks always go to what’s underneath. A single right-click on the lyrics takes about half a second longer to open its menu, because Afterglow waits for a second click.</li>
+<li><b>Double right-click:</b> left clicks always go to what’s underneath. A single right-click on the lyrics takes about half a second longer to open its menu, because Coverglow waits for a second click.</li>
 <li><b>Ctrl + click</b> or <b>Ctrl + right-click:</b> all clicks without <kbd>Ctrl</kbd> go to what’s underneath.</li>
 </ul>
 <h3>Shortcuts and files underneath</h3>
@@ -168,11 +178,11 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 <p>A yellow dot marks a display with a look of its own. <b>Reset</b> makes it match the others again.</p>
 
 <h2 id="youtube">YouTube</h2>
-<p>Afterglow only reacts to Spotify at first. To let YouTube in too, open <b>Settings</b> and turn on <b>Also react to YouTube</b>, under <b>Where and when</b>. The glow, the cover, the lyrics and the playback buttons then follow the video. Other sites stay out.</p>
+<p>Coverglow only reacts to Spotify at first. To let YouTube in too, open <b>Settings</b> and turn on <b>Also react to YouTube</b>, under <b>Where and when</b>. The glow, the cover, the lyrics and the playback buttons then follow the video. Other sites stay out.</p>
 <ul>
-<li><b>Keep the YouTube tab in front when you start a video.</b> Windows only tells Afterglow which browser is playing, not which site, so it looks for the video’s title on your open windows. Once it has recognized YouTube, you can switch to another tab.</li>
-<li><b>Spotify comes first.</b> If both are playing, Afterglow follows Spotify.</li>
-<li><b>The picture</b> starts out blurry and turns sharp within a few seconds, once Afterglow has read which video is in the tab. If you switched tabs straight away, that happens when you return to it.</li>
+<li><b>Keep the YouTube tab in front when you start a video.</b> Windows only tells Coverglow which browser is playing, not which site, so it looks for the video’s title on your open windows. Once it has recognized YouTube, you can switch to another tab.</li>
+<li><b>Spotify comes first.</b> If both are playing, Coverglow follows Spotify.</li>
+<li><b>The picture</b> starts out blurry and turns sharp within a few seconds, once Coverglow has read which video is in the tab. If you switched tabs straight away, that happens when you return to it.</li>
 <li><b>Lyrics</b> appear when the video is as long as the song itself. Music videos with an intro or extra scenes often have none.</li>
 <li><b>Volume:</b> the slider changes the whole browser, not just the one tab.</li>
 </ul>
@@ -180,23 +190,23 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 <h2 id="connect">Connect Spotify</h2>
 <div class="note"><p><b>You need Spotify Premium.</b> Spotify requires a paid Premium account for this connection. It won’t work with a free account.</p>
 <p>Only playlists, search and the queue need it. The glow, the cover, the lyrics and the playback buttons work without connecting.</p></div>
-<p>You set this up once, and it takes about five minutes. Spotify asks you to register an “app” of your own, which is free and only takes a name. It’s how Afterglow gets permission to show your playlists.</p>
+<p>You set this up once, and it takes about five minutes. Spotify asks you to register an “app” of your own, which is free and only takes a name. It’s how Coverglow gets permission to show your playlists.</p>
 <ol class="steps">
 <li><b>Open the Spotify panel.</b> In the player, press the <b>Spotify playlists</b> button <span class="g" style="width:auto">&#xE8FD;</span> at the bottom, next to the cover styles. Keep the panel open, because you’ll copy from it and paste into it.</li>
 <li><b>Go to Spotify’s developer site.</b> Press <b>Open developer site</b>, or go to <a href="https://developer.spotify.com/dashboard">developer.spotify.com/dashboard</a>. Log in with your usual Spotify account, the one with Premium, and accept the terms if you’re asked.</li>
-<li><b>Create the app.</b> Choose <b>Create app</b>. Any name and description will do, such as “My Afterglow”.</li>
-<li><b>Add the Redirect URI.</b> In Afterglow, press <b>Copy</b>. Paste the address into <b>Redirect URIs</b> on Spotify’s page and press <b>Add</b>. It has to be exactly this: <code>http://127.0.0.1:43117/callback</code></li>
+<li><b>Create the app.</b> Choose <b>Create app</b>. Any name and description will do, such as “My Coverglow”.</li>
+<li><b>Add the Redirect URI.</b> In Coverglow, press <b>Copy</b>. Paste the address into <b>Redirect URIs</b> on Spotify’s page and press <b>Add</b>. It has to be exactly this: <code>http://127.0.0.1:43117/callback</code></li>
 <li><b>Save.</b> If you’re asked which APIs you’ll use, tick <b>Web API</b>. Accept the terms and press <b>Save</b>.</li>
 <li><b>Copy the Client ID.</b> It’s on your new app’s page or in its <b>Settings</b>: 32 letters and numbers. You don’t need the client secret, so leave it hidden and never share it.</li>
-<li><b>Connect.</b> Paste the Client ID into Afterglow and press <b>Connect</b>. Your browser opens a Spotify page. Press <b>Agree</b>, then return to Afterglow. Your playlists are there.</li>
+<li><b>Connect.</b> Paste the Client ID into Coverglow and press <b>Connect</b>. Your browser opens a Spotify page. Press <b>Agree</b>, then return to Coverglow. Your playlists are there.</li>
 </ol>
 <figure style="max-width:616px"><img src="../img/guide3.webp" width="616" height="420" loading="lazy" alt="The Connect Spotify panel, with the address to copy and a box for the Client ID"><figcaption>The Connect Spotify panel in the player</figcaption></figure>
-<p>You sign in on Spotify’s own page, so Afterglow never sees your password. To undo it, choose <b>Disconnect from Spotify</b> at the bottom of the panel.</p>
+<p>You sign in on Spotify’s own page, so Coverglow never sees your password. To undo it, choose <b>Disconnect from Spotify</b> at the bottom of the panel.</p>
 <h3>If it doesn’t connect</h3>
-<details><summary>Spotify says the redirect URI is wrong (“INVALID_CLIENT” or “not matching”)</summary><p>Open your app’s <b>Settings</b> on the developer site and compare the Redirect URI with the one in Afterglow. Every character must match, including <code>http</code> without an “s”. Use the numbers, not “localhost”. Save, then press <b>Connect</b> again.</p></details>
+<details><summary>Spotify says the redirect URI is wrong (“INVALID_CLIENT” or “not matching”)</summary><p>Open your app’s <b>Settings</b> on the developer site and compare the Redirect URI with the one in Coverglow. Every character must match, including <code>http</code> without an “s”. Use the numbers, not “localhost”. Save, then press <b>Connect</b> again.</p></details>
 <details><summary>“Spotify needs Premium for this” or “Spotify refused”</summary><p>Check that your account has Premium, and that you made the app with that same account. If someone else made the app, they need to add you under <b>User Management</b> on its page. Spotify allows up to five other people.</p></details>
 <details><summary>“That doesn’t look like a Client ID”</summary><p>Copy it again from your app’s page. A common mix-up is copying the app’s name or the client secret instead.</p></details>
-<details><summary>“Open Spotify on this PC, then try again”</summary><p>Afterglow controls the Spotify app and doesn’t play music itself. Open Spotify, play any song for a moment, then try again.</p></details>
+<details><summary>“Open Spotify on this PC, then try again”</summary><p>Coverglow controls the Spotify app and doesn’t play music itself. Open Spotify, play any song for a moment, then try again.</p></details>
 <details><summary>“Sign-in took too long”, or the browser page didn’t open</summary><p>Press <b>Connect</b> again and finish on the page that opens in your browser. If it still doesn’t work, restart your PC and try once more.</p></details>
 
 <h2 id="spotify">Playlists, search and queue</h2>
@@ -212,7 +222,7 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 <p>These are in <b>Settings</b>, under <b>Cover and background</b>.</p>
 <ul>
 <li><b>Cover style:</b> Original, Dots, Code, Light bulbs, Cross-stitch, Blurred or No cover.</li>
-<li><b>Background:</b> your own picture, GIF or video behind the player. Afterglow uses the file where it is, so don’t move or delete it.</li>
+<li><b>Background:</b> your own picture, GIF or video behind the player. Coverglow uses the file where it is, so don’t move or delete it.</li>
 <li><b>Extend the cover edge to edge in full screen</b> fills the whole screen with the cover.</li>
 <li><b>Find sharper covers online</b> replaces the small picture Spotify or your browser gives Windows.</li>
 </ul>
@@ -220,38 +230,39 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 <h2 id="fix">Fixing problems</h2>
 <details><summary>Nothing happens when I play music</summary><p>Use the Spotify desktop app. For <a href="#youtube">YouTube</a>, turn on <b>Also react to YouTube</b> and bring its tab to the front once. For any other player, turn off <b>Only react to the Spotify app</b> in Settings.</p></details>
 <details><summary>The glow is missing</summary><p>Check <b>Light up the screen edges</b> in Settings and the display’s own <b>Glow</b> switch. It also fades out while music is paused, unless you turn that off.</p></details>
-<details><summary>The music is too quiet, or the volume slider is missing</summary><p>Spotify has a volume slider of its own, and the two add up. If music is quiet with Afterglow’s slider all the way up, turn up Spotify’s. The slider only appears while Windows lists the music app as playing sound on this PC, so it’s hidden when Spotify plays on a phone or speaker.</p></details>
+<details><summary>The music is too quiet, or the volume slider is missing</summary><p>Spotify has a volume slider of its own, and the two add up. If music is quiet with Coverglow’s slider all the way up, turn up Spotify’s. The slider only appears while Windows lists the music app as playing sound on this PC, so it’s hidden when Spotify plays on a phone or speaker.</p></details>
 <details><summary>There are no lyrics for a song</summary><p>Not every song has synced lyrics, and instrumentals have none. You can add your own <code>.lrc</code> file.</p></details>
 <details><summary>Double-clicking the desktop lyrics does nothing</summary><p>They only react while music is playing and words are showing. Check under <b>Click to edit</b> in the lyrics settings that you haven’t picked another click. If there’s a shortcut or file underneath, hold <kbd>Ctrl</kbd>. The tray menu always works: <b>Move or resize floating lyrics…</b></p></details>
 <details><summary>I can’t click anything on a display</summary><p>You may still be editing the lyrics. Press <kbd>Esc</kbd>. If that doesn’t help, press <kbd>F9</kbd> to turn the desktop lyrics off, and check that you have the latest version.</p></details>
 <details><summary>F9 doesn’t work, or another app needs it</summary><p>Choose a different key in <b>Settings</b>, under <b>Lyrics</b>, or set it to none.</p></details>
-<details><summary>Only the Basic lyrics work</summary><p>The animated styles need Microsoft’s free WebView2 Runtime. Windows 11 and most Windows 10 PCs already have it. If yours doesn’t, download it from Microsoft and start Afterglow again.</p></details>
-<details><summary>Something else went wrong</summary><p>Afterglow writes errors to <code>log.txt</code>. To find it, press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>%AppData%\Afterglow</code> and press Enter.</p></details>
+<details><summary>Only the Basic lyrics work</summary><p>The animated styles need Microsoft’s free WebView2 Runtime. Windows 11 and most Windows 10 PCs already have it. If yours doesn’t, download it from Microsoft and start Coverglow again.</p></details>
+<details><summary>Something else went wrong</summary><p>Coverglow writes errors to <code>log.txt</code>. To find it, press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>%AppData%\Coverglow</code> and press Enter.</p></details>
 
 <h2 id="update">Updating and removing</h2>
 <ol class="steps">
-<li><b>Quit the old version</b> from the tray icon. Closing the player isn’t enough.</li>
-<li><b>Extract the new zip</b> and run <code>Afterglow.exe</code> from the new folder. Your settings carry over.</li>
-<li><b>Check the version</b> at the top of Settings, then delete the old folder. If you pinned Afterglow to the taskbar, pin the new one.</li>
+<li><b>Quit the old version</b> from the tray icon. Closing the player isn’t enough. Versions before 2.23.0 are called Afterglow.</li>
+<li><b>Extract the new zip</b> and run <code>Coverglow.exe</code> from the new folder. Your settings carry over.</li>
+<li><b>Check the version</b> at the top of Settings, then delete the old folder. If you pinned Coverglow to the taskbar, pin the new one.</li>
 </ol>
-<p><b>To remove Afterglow,</b> turn off <b>Start with Windows</b> in Settings, quit it, and delete its folder. To erase your settings too, delete <code>%AppData%\Afterglow</code> and <code>%LocalAppData%\Afterglow</code>. Your own lyrics files are in the first one, so save them before you do.</p>
+<p><b>To remove Coverglow,</b> turn off <b>Start with Windows</b> in Settings, quit it, and delete its folder. To erase your settings too, delete <code>%AppData%\Coverglow</code> and <code>%LocalAppData%\Coverglow</code>. Your own lyrics files are in the first one, so save them before you do.</p>
 
 <h2 id="privacy">Privacy</h2>
 <ul>
 <li>Music Sync listens to your PC’s sound to find the beat. Nothing is recorded or sent.</li>
 <li>To find covers, the song’s title, artist and album go to Apple’s music search. To find lyrics, those and the song’s length go to LRCLIB. You can turn off either one in Settings.</li>
-<li>To recognize YouTube, Afterglow reads the titles of your open windows. They’re only compared on this PC, never stored or sent. From a YouTube tab it also reads the address, to load that video’s picture from YouTube. You can turn that off with <b>Find sharper covers online</b>. While lyrics are showing, a video’s title is looked up on LRCLIB like a song’s.</li>
+<li>To recognize YouTube, Coverglow reads the titles of your open windows. They’re only compared on this PC, never stored or sent. From a YouTube tab it also reads the address, to load that video’s picture from YouTube. You can turn that off with <b>Find sharper covers online</b>. While lyrics are showing, a video’s title is looked up on LRCLIB like a song’s.</li>
 <li>If you connect Spotify, your sign-in is stored encrypted on this PC.</li>
 </ul>
 </article></div></section></main>
-<footer class="band"><div class="in small"><p>Afterglow is an independent app. It isn’t made or endorsed by Spotify, YouTube, Apple or Microsoft.</p></div></footer>
+<footer class="band"><div class="in small"><p>Coverglow is an independent app. It isn’t made or endorsed by Spotify, YouTube, Apple or Microsoft.</p></div></footer>
+<div class="name" aria-hidden="true">Coverglow</div>
 <script>
 {
 if(!/Windows/.test(navigator.userAgent))document.documentElement.classList.add('other'); // the guide shows some of Windows' own icons
 if(!/^http/.test(location.protocol)||/claude/.test(location.hostname)){for(const a of document.querySelectorAll('[data-home]'))a.href=a.getAttribute('href').replace('../','../index.html');for(const a of document.querySelectorAll('[data-page]'))a.href+='index.html'}
 // Mark the topic being read in the contents.
 const links=[...document.querySelectorAll('.toc a')],heads=links.map(a=>document.getElementById(a.hash.slice(1)));
-const mark=()=>{let k=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=heads.length-1;if(links[k].className)return;links.forEach((a,i)=>a.classList.toggle('on',i===k));const t=links[k].parentElement,y=links[k].offsetTop-t.offsetTop;if(y<t.scrollTop+40||y>t.scrollTop+t.clientHeight-80)t.scrollTop=y-t.clientHeight/2};
+const mark=()=>{let k=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<170)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=heads.length-1;if(links[k].className)return;links.forEach((a,i)=>a.classList.toggle('on',i===k));const t=links[k].parentElement,y=links[k].offsetTop-t.offsetTop;if(y<t.scrollTop+40||y>t.scrollTop+t.clientHeight-80)t.scrollTop=y-t.clientHeight/2};
 addEventListener('scroll',mark,{passive:true});mark();
 }
 </script></body></html>

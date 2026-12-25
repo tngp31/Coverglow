@@ -1,127 +1,136 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Afterglow for Windows</title>
-<meta name="claude:search" content="Website for Afterglow, a Windows desktop app that lights up the edges of the screen in the colors of the album that is playing. Visitors download it, read how to install it, and find the user guide and patch notes. Dark page with a glowing monitor whose light changes with the album cover you pick. Also known as a product page or landing page.">
+<title>Coverglow for Windows</title>
+<meta name="claude:search" content="Website for Coverglow, a Windows desktop app that lights up the edges of the screen in the colors of the album that is playing. Visitors download it, read how to install it, and find the user guide and patch notes. Black page with large white headlines and a monitor in the middle. The monitor and the edges of the page glow in the colors of the album cover you pick. Also known as a product page or landing page.">
 <meta name="description" content="A Windows app that lights up the edges of your screen in the colors of the music you’re playing, with animated lyrics and a full-screen cover.">
-<meta property="og:title" content="Afterglow for Windows"><meta property="og:description" content="Your screen glows in the colors of the music you’re playing.">
+<meta property="og:title" content="Coverglow for Windows"><meta property="og:description" content="Your screen glows in the colors of the music you’re playing.">
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:Outfit;src:url(outfit.ttf);font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--bg:#0c0b12;--card:#17151f;--line:#ffffff1f;--ink:#f3f2f8;--dim:#b3b0c2;--pink:#ff7dbb;--a:#ff4a90;--b:#14a0c8}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+@property --a{syntax:"<color>";inherits:true;initial-value:#ff4a90}@property --b{syntax:"<color>";inherits:true;initial-value:#14a0c8}
+:root{color-scheme:dark;--bg:#000;--card:#0e0e11;--card2:#18181c;--line:#ffffff1c;--ink:#f6f6f8;--dim:#a6a6b0;--a:#ff4a90;--b:#14a0c8;--pink:color-mix(in oklab,var(--a) 72%,#fff);transition:--a .6s,--b .6s}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.btn,.brand{font-family:Outfit,"Segoe UI",system-ui,sans-serif}
-h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:650;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:620;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-h3{font-size:19px;line-height:1.3;font-weight:600;margin:0 0 4px}p{margin:0 0 14px;max-width:64ch}
-a{color:var(--pink)}img{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1200px;margin:auto}.lead{color:var(--dim);font-size:18px}.small{font-size:14px;color:var(--dim)}
-header{position:absolute;inset:0 0 auto;z-index:2;padding:14px max(5vw,18px)}header .in{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:650;color:#fff;text-decoration:none;margin-right:auto}.brand img{width:36px}
-nav{display:flex;gap:0 20px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:15.5px}nav a:hover{text-decoration:underline}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:26px;background:#fff;color:#0c0b12;font-weight:650;font-size:18px;text-decoration:none}.btn:hover{background:var(--pink)}
-.hero{padding-top:112px;background:radial-gradient(75% 80% at 68% 42%,color-mix(in oklab,var(--a) 58%,var(--bg)),color-mix(in oklab,var(--b) 32%,var(--bg)) 52%,var(--bg) 88%)}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}.hero .lead{color:#dedbe9}.hero .small{margin-top:14px;color:#d3cfdf}
-.screen{position:relative;aspect-ratio:16/9.6;border-radius:16px;border:9px solid #08070c;background:linear-gradient(150deg,var(--b),var(--a) 90%);overflow:hidden;box-shadow:0 0 0 1px #ffffff26,0 30px 60px #0009}
-.screen::before{content:"";position:absolute;inset:5.5%  4%;background:#100e18;border-radius:20px;filter:blur(20px)}
-.win{position:absolute;left:9%;top:14%;width:35%;aspect-ratio:.82;background:color-mix(in oklab,var(--b) 26%,#121019);border-radius:12px;padding:3%;box-shadow:0 14px 34px #000a;text-align:center;font-size:clamp(9px,1.1vw,14px);line-height:1.35}
-.win svg{width:100%;border-radius:8px;display:block;margin-bottom:6%}.win b{display:block;font-family:Outfit,sans-serif;font-size:1.25em}.win i{font-style:normal;color:#cfcbdc}
+h1,h2,h3,.btn,.brand,header nav a{font-family:Outfit,"Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(42px,7.4vw,96px);line-height:.96;font-weight:760;letter-spacing:-.045em;margin:0 0 22px;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px);line-height:1;font-weight:740;letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:620;letter-spacing:-.01em;margin:0 0 4px}p{margin:0 0 14px;max-width:60ch}
+a{color:var(--pink)}img,video{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.band{padding:clamp(40px,5.6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}.lead{color:var(--dim);font-size:18.5px;max-width:52ch}.small{font-size:14px;color:var(--dim)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4.5vw,60px)}
+/* The edges of the page glow the way the app makes a screen glow */
+.edge{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.5;will-change:opacity;background:linear-gradient(150deg,var(--b),var(--a) 90%);--w:clamp(12px,3.4vw,54px);-webkit-mask:linear-gradient(90deg,#000,#0005 calc(var(--w)*.4),#0000 var(--w) calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000),linear-gradient(#0000 calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000);mask:linear-gradient(90deg,#000,#0005 calc(var(--w)*.4),#0000 var(--w) calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000),linear-gradient(#0000 calc(100% - var(--w)),#0005 calc(100% - var(--w)*.4),#000)}
+header{position:sticky;top:0;z-index:5;background:#000000d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}header .in{max-width:none;display:flex;align-items:stretch;height:64px;padding-left:max(2.4vw,18px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.02em;color:#fff;text-decoration:none;margin-right:auto}.brand img{width:34px}
+header nav{display:flex}header nav a{display:flex;align-items:center;color:var(--ink);text-decoration:none;padding:0 26px;font-size:16px;font-weight:500;border-left:1px solid var(--line)}header nav a:hover{background:#ffffff14}header nav a:last-child{background:#fff;color:#000;font-weight:650;padding:0 34px}header nav a:last-child:hover{background:var(--pink)}header a:focus-visible{outline-offset:-4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:27px;border:1px solid #fff;background:#fff;color:#000;font-weight:650;font-size:18px;text-decoration:none}.btn:hover{background:var(--pink);border-color:var(--pink)}
+.btn.dark{background:var(--card2);color:#fff;border-color:#ffffff30}.btn.dark:hover{background:#2b2b31}
+.row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.hero{padding-top:clamp(44px,6vw,84px);text-align:center;overflow:clip}.hero h1{max-width:12ch;margin-inline:auto}.hero p{margin-inline:auto}.hero .row{margin:28px 0 14px}
+.mon{position:relative;max-width:1060px;margin:clamp(40px,6vw,76px) auto 0}
+.halo{position:absolute;inset:-14% -4% -10%;border-radius:50%;background:radial-gradient(closest-side,var(--a),color-mix(in srgb,var(--a) 30%,transparent) 62%,transparent),radial-gradient(closest-side at 32% 45%,var(--b),color-mix(in srgb,var(--b) 24%,transparent) 60%,transparent);opacity:calc(.28 + .5*var(--l,.3));pointer-events:none}
+.screen{position:relative;container-type:inline-size;aspect-ratio:16/9;border-radius:22px;border:clamp(6px,1vw,12px) solid #09090b;background:linear-gradient(150deg,var(--b),var(--a) 90%);overflow:hidden;box-shadow:0 0 0 1px #ffffff30}
+.screen::before{content:"";position:absolute;inset:5.5% 4%;background:#060608;border-radius:20px;filter:blur(24px);transform:scale(calc(1.03 - .1*var(--l,.3)))}
+.win{position:absolute;left:9%;top:11%;width:34%;background:color-mix(in oklab,var(--b) 24%,#0c0c10);border-radius:1.4cqw;padding:2.2cqw;box-shadow:0 14px 34px #000a;font-size:max(9px,1.35cqw);line-height:1.35}
+.win svg{width:100%;border-radius:.8cqw;display:block;margin-bottom:6%}.win b{display:block;font-family:Outfit,sans-serif;font-size:1.3em}.win i{font-style:normal;color:#d0d0da}
 .line{height:3px;border-radius:2px;background:linear-gradient(90deg,#fff var(--t,42%),#ffffff40 var(--t,42%));margin-top:7%}
-.words{position:absolute;right:8%;top:30%;width:42%;font:600 clamp(15px,2.5vw,33px)/1.25 Outfit,sans-serif;color:#ffffff70}.words em{font-style:normal;color:#fff}.words mark{background:#fff;color:#111;padding:0 .15em}
-.screen::before{transform:scale(calc(1.03 - .1*var(--l,.3)))}.halo{position:absolute;inset:-9% max(-7%,-4vw) 8%;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:calc(.1 + .45*var(--l,.3));pointer-events:none}.mon{position:relative}
-.solo .words{display:none}.solo .win{left:32.5%}
-.play{gap:10px;border:0;cursor:pointer}.play svg{width:18px;height:18px;fill:currentColor}.demo{display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;margin-top:22px}.demo p{margin:0;max-width:46ch}.hero .demo .small{margin:0}.demo a{color:#ffb3d8}
-.stand{height:26px;width:20%;margin:auto;background:linear-gradient(#08070c,#1c1926);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
-.desk{height:7px;border-radius:4px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--a) 60%,#2a2636) 30% 70%,transparent)}
-.pick{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}.pick button{width:56px;height:56px;padding:0;border:2px solid #ffffff40;border-radius:12px;overflow:hidden;background:none;cursor:pointer}.pick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}.pick svg{display:block;width:100%;height:100%}.pick span{width:100%;text-align:center}
-.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}figure{margin:0}figure img,figure video{display:block;width:100%;height:auto;border-radius:16px}figcaption{padding-top:8px;color:var(--dim);font-size:15px}
-.cov{background:#17102b}.cov .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-dl{margin:26px 0 0;display:grid;gap:18px}dt{font:600 19px/1.3 Outfit,sans-serif}dd{margin:2px 0 0;color:var(--dim)}
-.get{background:var(--pink);color:#1b0713}.get a:not(.btn){color:#1b0713}.get .btn{background:#1b0713;color:#fff}.get .btn:hover{background:#000}.get .small,.get .lead{color:#3d1029}
-ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:20px}ol li{counter-increment:n;position:relative;padding-left:56px}ol li::before{content:counter(n);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:#1b0713;color:#fff;display:grid;place-items:center;font:600 18px Outfit,sans-serif}
-table{width:100%;border-collapse:collapse;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{color:var(--dim);font-size:14px}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:30px 0 26px}.notes h3 small{display:block;color:var(--dim);font-size:15px;font-weight:500}.notes ul{margin:10px 0 0;padding-left:18px;color:var(--dim)}.notes li{margin-bottom:8px}.notes li::marker{color:var(--pink)}
-details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font:600 18px/1.35 Outfit,sans-serif}details p{color:var(--dim)}
-.give{background:radial-gradient(70% 150% at 80% 50%,color-mix(in oklab,var(--a) 50%,var(--bg)),color-mix(in oklab,var(--b) 24%,var(--bg)) 60%,var(--bg))}.give .lead{color:#dedbe9}
-code{background:#ffffff14;border-radius:6px;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}
-footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{font-weight:600}
-@media(max-width:900px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.words{font-size:3.6vw}.win{font-size:1.6vw}}
-@media(max-width:640px){.demo{text-align:center}.lyr,.cov .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}header nav{width:100%;justify-content:space-between;gap:0 10px}.hero{padding-top:128px}.win{font-size:9px}.screen{border-width:6px}.screen::before{filter:blur(12px)}table{font-size:14.5px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.words{position:absolute;right:7%;top:26%;width:43%;text-align:left;font:720 5.4cqw/1.12 Outfit,sans-serif;letter-spacing:-.03em;color:#ffffff66}.words em{font-style:normal;color:#fff}.words mark{background:#fff;color:#000;padding:0 .12em}
+.solo .words{display:none}.solo .win{left:33%}
+.play{gap:10px;cursor:pointer}.play svg{width:18px;height:18px;fill:currentColor}
+.bar{position:relative;display:flex;align-items:center;justify-content:center;gap:16px 26px;flex-wrap:wrap;margin-top:28px}.bar .small{margin:0}
+.pick{display:flex;gap:10px}.pick button{width:54px;height:54px;padding:0;border:2px solid #ffffff40;border-radius:14px;overflow:hidden;background:none;cursor:pointer}.pick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}.pick svg{display:block;width:100%;height:100%}
+figure{margin:0}figcaption{padding-top:12px;color:var(--dim);font-size:15px}
+.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(30px,4vw,54px)}.lyr figure{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.lyr video{width:100%}.lyr figcaption{padding:18px 22px 22px}.lyr b{display:block;font:620 19px/1.3 Outfit,sans-serif;color:var(--ink)}
+.split{position:relative;aspect-ratio:2/1;border-radius:28px;overflow:hidden;margin-top:clamp(30px,4vw,54px);background:var(--card)}.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--e)) 0 var(--s));transition:clip-path .55s cubic-bezier(.3,.8,.3,1)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tabs button{flex:1 1 130px;min-height:52px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 17px Outfit,sans-serif;cursor:pointer}.tabs button:hover{background:var(--card2)}.tabs button[aria-pressed=true]{background:#fff;color:#000}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.shot{margin-top:clamp(30px,4vw,54px)}.shot img{width:100%;border-radius:28px;border:1px solid var(--line)}
+dl{margin:30px 0 0;display:grid;gap:20px}dt{font:620 19px/1.3 Outfit,sans-serif}dd{margin:4px 0 0;color:var(--dim)}.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.four div{border-top:1px solid #ffffff3d;padding-top:16px}
+ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:12px}ol li{counter-increment:n;position:relative;padding-left:56px}ol li::before{content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#000;display:grid;place-items:center;font:700 17px Outfit,sans-serif}
+#download ol li{background:var(--card2);border-radius:18px;padding:20px 22px 20px 76px;color:var(--dim)}#download ol li::before{left:22px;top:20px}#download h3,#download b{color:var(--ink)}#download h2{font-size:clamp(32px,4.2vw,52px)}
+table{width:100%;border-collapse:collapse;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{color:var(--dim);font-size:14px;padding-block:8px}td{color:var(--dim)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:30px 0 26px}.notes h3 small{display:block;color:var(--pink);font-size:15px;font-weight:600}.notes ul{margin:10px 0 0;padding-left:18px;color:var(--dim)}.notes li{margin-bottom:8px}.notes li::marker{color:var(--pink)}
+details{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:10px;padding:0 22px}summary{cursor:pointer;padding:18px 0;font:600 18px/1.35 Outfit,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:9px;height:9px;margin:5px 4px 0;border:solid var(--pink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}[open]>summary::after{transform:translateY(5px) rotate(225deg)}details p{color:var(--dim);margin-bottom:18px}
+.end{text-align:center;position:relative;overflow:hidden;background:radial-gradient(70% 110% at 50% 115%,color-mix(in oklab,var(--a) 62%,#000),color-mix(in oklab,var(--b) 30%,#000) 55%,var(--card))}.end p{margin-inline:auto}.end .lead{color:#d6d6de}
+code{background:#ffffff1c;border-radius:6px;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}
+footer.band{border-top:1px solid var(--line);padding-block:36px 40px}#preview{font-weight:600}
+.name{overflow:hidden;text-align:center;font:780 21vw/.8 Outfit,sans-serif;letter-spacing:-.055em;padding-top:4vw;margin-bottom:-3.6vw;background:linear-gradient(#ffffff2e,#ffffff00 82%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 #credits h3{color:var(--ink);font-size:16px}#credits:target h3{color:var(--pink)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.lyr,.four{grid-template-columns:repeat(2,minmax(0,1fr))}header nav a{padding:0 16px}header nav a:last-child{padding:0 20px}}
+@media(max-width:640px){header{position:relative}html{scroll-padding-top:20px}header .in{flex-wrap:wrap;height:auto;padding:0}.brand{padding:12px 18px}header nav{width:100%;border-top:1px solid var(--line)}header nav a,header nav a:last-child{flex:1 1 auto;justify-content:center;padding:13px 8px;font-size:15px}header nav a:first-child{border-left:0}.lyr{gap:10px}.lyr figure{border-radius:16px}.lyr figcaption{padding:12px 13px 15px;font-size:14px;line-height:1.45}.lyr b{font-size:16px}.split{aspect-ratio:1/1;border-radius:20px}.shot img{border-radius:14px}.panel{border-radius:22px}#download .panel{padding:26px 18px}.screen::before{filter:blur(12px)}.win{left:6%;top:9%;width:38%}.win i{display:none}.solo .win{left:31%}.words{width:45%;right:5%}table{font-size:14.5px}.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.split img{transition:none}}
 </style></head><body>
-<header><div class="in"><a class="brand" href="#top"><img src="img/icon.png" alt="">Afterglow</a><nav aria-label="Main"><a href="#features">Features</a><a href="guide/">User guide</a><a href="patch-notes/">Patch notes</a><a href="#download">Download</a></nav></div></header>
+<div class="edge" id="edge" aria-hidden="true"></div>
+<header><div class="in"><a class="brand" href="#top"><img src="img/icon.png" alt="">Coverglow</a><nav aria-label="Main"><a href="#features">Features</a><a href="guide/">User guide</a><a href="patch-notes/">Patch notes</a><a href="#download">Download</a></nav></div></header>
 <main id="top">
-<section class="band hero"><div class="in">
-<div><h1>Your screen glows with the music you’re playing</h1>
-<p class="lead">Afterglow is a Windows app that takes the colors of the album cover and lights up the edges of your displays with them. It moves to the beat, shows animated lyrics, and lets the cover fill your whole screen.</p>
-<p style="margin-top:26px"><a class="btn" data-dl href="Afterglow-2.22.0.zip">Download for Windows</a></p>
-<p class="small">Free. Version 2.22.0, 96 MB. Windows 10 or 11, 64-bit.</p></div>
-<div><div class="mon" id="mon"><div class="halo"></div><div class="screen" role="img" aria-label="Illustration of a monitor whose edges glow in the colors of the album cover in the player"><div class="win"><div id="art"></div><b id="song"></b><i id="by"></i><div class="line"></div></div><div class="words"><em>Every lamp along</em> <mark>the river</mark> knows your name</div></div></div><div class="stand"></div><div class="desk"></div>
-<div class="demo"><button class="btn play" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg><span>Play demo</span></button>
-<p class="small"><a href="#credits">Music credit</a></p></div>
-<p class="small" id="noplay" role="status" style="text-align:center;margin:10px auto 0"></p>
+<section class="band hero"><h1>Your screen glows with the music</h1>
+<p class="lead">Coverglow lights up the edges of your displays in the colors of the album you’re playing. It moves to the beat, shows animated lyrics, and lets the cover fill your whole screen.</p>
+<div class="row"><a class="btn" data-dl href="Coverglow-2.23.0.zip">Download for Windows</a><button class="btn dark play" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg><span>Play demo</span></button></div>
+<p class="small">Free. Version 2.23.0, 96 MB. Windows 10 or 11, <span style="white-space:nowrap">64-bit</span>.</p>
+<p class="small" id="noplay" role="status"></p>
 <audio id="audio" src="skystrike.mp3" preload="none"></audio>
-<div class="pick" id="pick"><span class="small">Or pick an album to change the glow. This is an illustration of the app, and the other songs are made up.</span></div></div>
-</div></section>
+<div class="mon" id="mon"><div class="halo"></div><div class="screen" role="img" aria-label="Illustration of a monitor whose edges glow in the colors of the album cover in the player"><div class="win"><div id="art"></div><b id="song"></b><i id="by"></i><div class="line"></div></div><div class="words"><em>Every lamp along</em> <mark>the river</mark> knows your name</div></div></div>
+<div class="bar"><div class="pick" id="pick"></div><p class="small">Pick an album and this page changes with it.<br>The screen is an illustration. <a href="#credits">Music credit</a></p></div>
+</section>
 
-<section class="band" id="features"><div class="in"><h2>Lyrics that keep time</h2><p class="lead">Choose from 20 styles, from plain lines to phone notifications and a spider’s web. Show them in the player, or float them over your desktop on any display.</p>
+<section class="band" id="features"><div class="in"><h2>Lyrics that keep time</h2><p class="lead">Choose from 20 styles. Show them in the player, or float them over your desktop on any display.</p>
 <div class="lyr">
-<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_notifications.webp" aria-label="Lyrics arriving as phone notifications"><source src="img/notifications.webm" type="video/webm"><source src="img/notifications.mp4" type="video/mp4"></video><figcaption>Native Design Notifications</figcaption></figure>
-<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_web.webp" aria-label="Lyrics strung along a spider’s web"><source src="img/web.webm" type="video/webm"><source src="img/web.mp4" type="video/mp4"></video><figcaption>Web</figcaption></figure>
-<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_butter.webp" aria-label="Short phrases with icons"><source src="img/butter.webm" type="video/webm"><source src="img/butter.mp4" type="video/mp4"></video><figcaption>Butter</figcaption></figure>
-<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_map.webp" aria-label="A route on a map with the lyrics in a bubble"><source src="img/map.webm" type="video/webm"><source src="img/map.mp4" type="video/mp4"></video><figcaption>Native Design Map</figcaption></figure>
-<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_visual.webp" aria-label="Stacked words with an icon"><source src="img/visual.webm" type="video/webm"><source src="img/visual.mp4" type="video/mp4"></video><figcaption>Visual</figcaption></figure>
-<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_constellation.webp" aria-label="Words joined up like stars"><source src="img/constellation.webm" type="video/webm"><source src="img/constellation.mp4" type="video/mp4"></video><figcaption>Constellation</figcaption></figure>
+<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_notifications.webp" aria-label="Lyrics arriving as phone notifications"><source src="img/notifications.webm" type="video/webm"><source src="img/notifications.mp4" type="video/mp4"></video><figcaption><b>Native Design Notifications</b>Each line arrives like a message on your phone.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_web.webp" aria-label="Lyrics strung along a spider’s web"><source src="img/web.webm" type="video/webm"><source src="img/web.mp4" type="video/mp4"></video><figcaption><b>Web</b>Words strung along a spider’s web.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_butter.webp" aria-label="Short phrases with icons"><source src="img/butter.webm" type="video/webm"><source src="img/butter.mp4" type="video/mp4"></video><figcaption><b>Butter</b>Short phrases that slide in with icons.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_map.webp" aria-label="A route on a map with the lyrics in a bubble"><source src="img/map.webm" type="video/webm"><source src="img/map.mp4" type="video/mp4"></video><figcaption><b>Native Design Map</b>A route across town, one line at a time.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_visual.webp" aria-label="Stacked words with an icon"><source src="img/visual.webm" type="video/webm"><source src="img/visual.mp4" type="video/mp4"></video><figcaption><b>Visual</b>Big stacked words with pictures to match.</figcaption></figure>
+<figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_constellation.webp" aria-label="Words joined up like stars"><source src="img/constellation.webm" type="video/webm"><source src="img/constellation.mp4" type="video/mp4"></video><figcaption><b>Constellation</b>Every word is a star in the line.</figcaption></figure>
 </div></div></section>
 
-<section class="band cov"><div class="in"><h2>The cover, redrawn as you watch</h2><p class="lead">Leave it as it is, blur it, or have it redrawn piece by piece. The picture answers to the beat and your mouse, and it can fill the screen from edge to edge.</p>
-<div class="row">
-<figure><img src="img/dots.webp" width="880" height="880" loading="lazy" alt="Close-up of a sunset cover made of dots"><figcaption>Dots</figcaption></figure>
-<figure><img src="img/code.webp" width="880" height="880" loading="lazy" alt="The same cover made of code characters"><figcaption>Code</figcaption></figure>
-<figure><img src="img/bulbs.webp" width="880" height="880" loading="lazy" alt="The same cover made of light bulbs"><figcaption>Light bulbs</figcaption></figure>
-<figure><img src="img/crossstitch.webp" width="880" height="880" loading="lazy" alt="The same cover in cross-stitch"><figcaption>Cross-stitch</figcaption></figure>
-</div></div></section>
+<section class="band"><div class="in"><h2>One cover, redrawn as you watch</h2><p class="lead">Leave it as it is, blur it, or have it redrawn piece by piece. It answers to the beat and your mouse, and can fill the screen from edge to edge.</p>
+<div class="split" id="split"><img src="img/dots.webp" width="880" height="880" loading="lazy" alt="Close-up of a sunset cover, split between four styles: dots, code characters, light bulbs and cross-stitch"><img src="img/code.webp" width="880" height="880" loading="lazy" alt=""><img src="img/bulbs.webp" width="880" height="880" loading="lazy" alt=""><img src="img/crossstitch.webp" width="880" height="880" loading="lazy" alt=""></div>
+<div class="tabs" id="tabs" role="group" aria-label="Show more of one style"><button type="button">Dots</button><button type="button">Code</button><button type="button">Light bulbs</button><button type="button">Cross-stitch</button></div></div></section>
 
-<section class="band"><div class="in two"><div><h2>Set it up your way</h2><dl>
-<div><dt>Every display on its own</dt><dd>Turn the glow and the lyrics on or off for each one, and give each its own lyric style, position and function key.</dd></div>
+<section class="band"><div class="in"><h2>Set it up your way</h2><p class="lead">Settings open right in the player, with a live preview of what you’re changing.</p>
+<figure class="shot"><img src="img/settings.jpg" width="1280" height="760" loading="lazy" alt="The lyrics settings, with a large preview and a list of fonts"></figure>
+<dl class="four">
+<div><dt>Every display on its own</dt><dd>Turn the glow and lyrics on or off for each one, with its own lyric style, position and function key.</dd></div>
 <div><dt>Spotify in the player</dt><dd>Browse your playlists, search, queue songs, shuffle, skip through a song and change the volume.</dd></div>
-<div><dt>YouTube, if you want it</dt><dd>One switch makes Afterglow follow YouTube videos in your browser too.</dd></div>
+<div><dt>YouTube, if you want it</dt><dd>One switch makes Coverglow follow YouTube videos in your browser too.</dd></div>
 <div><dt>Your own look</dt><dd>Use your own colors, or a picture, GIF or video as the player’s background.</dd></div>
-</dl></div><figure><img src="img/settings.jpg" width="1280" height="760" loading="lazy" alt="The lyrics settings, with a large preview and a list of fonts"><figcaption>The lyrics settings, with a live preview and 12 fonts.</figcaption></figure></div></section>
+</dl></div></section>
 
-<section class="band get" id="download"><div class="in two"><div><h2>Download Afterglow 2.22.0</h2><p class="lead">The zip holds the app, the user guide and the patch notes. There’s nothing to install.</p>
-<p style="margin-top:24px"><a class="btn" data-dl href="Afterglow-2.22.0.zip">Download the zip, 96 MB</a></p><p class="small"><a data-all href="#download">All versions and the source code</a></p><p id="preview" hidden>This is a preview. The download starts working once the site is on GitHub.</p></div>
+<section class="band" id="download"><div class="in panel two"><div><h2>Nothing to install</h2><p class="lead">The zip holds the app, the user guide and the patch notes.</p>
+<p style="margin-top:26px"><a class="btn" data-dl href="Coverglow-2.23.0.zip">Download 2.23.0, 96 MB</a></p><p class="small"><a data-all href="#download">All versions and the source code</a></p><p id="preview" hidden>This is a preview. The download starts working once the site is on GitHub.</p></div>
 <ol><li><h3>Extract the zip</h3>Right-click it in your Downloads folder and choose <b>Extract All</b>.</li>
-<li><h3>Run Afterglow.exe</h3>Windows may show a blue warning, because the app isn’t signed by a registered publisher. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
-<li><h3>Play a song in Spotify</h3>The glow starts by itself. Afterglow stays by the clock, in the system tray.</li></ol></div></section>
+<li><h3>Run Coverglow.exe</h3>Windows may show a blue warning, because the app isn’t signed by a registered publisher. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li><h3>Play a song in Spotify</h3>The glow starts by itself. Coverglow stays by the clock, in the system tray.</li></ol></div></section>
 
-<section class="band"><div class="in"><h2>What each part needs</h2><table><thead><tr><th>To use</th><th>You need</th></tr></thead><tbody>
+<section class="band"><div class="in two"><h2>What each part needs</h2><div><table><thead><tr><th>To use</th><th>You need</th></tr></thead><tbody>
 <tr><th>Glow, cover and playback buttons</th><td>The Spotify desktop app. No sign-in.</td></tr>
 <tr><th>Lyrics</th><td>An internet connection. Most well-known songs have them, but not all.</td></tr>
 <tr><th>Your playlists, search and queue</th><td>Spotify Premium, and a one-time setup. <a href="guide/#connect">See the steps</a></td></tr>
 <tr><th>YouTube</th><td>A browser, and one switch in Settings. <a href="guide/#youtube">How it works</a></td></tr>
-</tbody></table></div></section>
+</tbody></table></div></div></section>
 
-<section class="band cov" id="notes"><div class="in"><h2>What’s new</h2><div class="notes"><div><h3><small>2.22.0</small>Keys for the glow</h3><ul><li>Function keys that turn the glow on or off from any app: one for all displays, and one for each display. Choose them in Settings, under Light.</li><li>Each key still does one thing. Picking a key for the glow that the lyrics were using moves it, and the other way round.</li></ul></div><div><h3><small>2.21.0</small>Sharper YouTube pictures</h3><ul><li>YouTube videos now show the large picture from YouTube instead of the tiny one Windows gets from the browser.</li><li>In full screen, a widescreen video picture fills the screen by itself instead of being cut to a square with mirrored sides.</li><li>The volume slider could be missing while Opera or Opera GX was playing.</li></ul></div><div><h3><small>2.20.0</small>YouTube and shuffle</h3><ul><li>A switch in Settings, “Also react to YouTube”, that lets YouTube videos light up the screen too. Other sites and players stay out.</li><li>A shuffle button in the player that turns Spotify’s shuffle on or off.</li></ul></div></div><a href="patch-notes/">Read all patch notes</a></div></section>
+<section class="band" id="notes"><div class="in panel"><h2>What’s new</h2><div class="notes"><div><h3><small>2.23.0</small>A new name</h3><ul><li>Afterglow is now called Coverglow, because other apps and products already use the old name.</li><li>Your settings, Spotify connection, own lyrics and Start with Windows carry over by themselves the first time you open it. Quit the old version first.</li></ul></div><div><h3><small>2.22.0</small>Keys for the glow</h3><ul><li>Function keys that turn the glow on or off from any app: one for all displays, and one for each display. Choose them in Settings, under Light.</li><li>Each key still does one thing. Picking a key for the glow that the lyrics were using moves it, and the other way round.</li></ul></div><div><h3><small>2.21.0</small>Sharper YouTube pictures</h3><ul><li>YouTube videos now show the large picture from YouTube instead of the tiny one Windows gets from the browser.</li><li>In full screen, a widescreen video picture fills the screen by itself instead of being cut to a square with mirrored sides.</li><li>The volume slider could be missing while Opera or Opera GX was playing.</li></ul></div></div><a href="patch-notes/">Read all patch notes</a></div></section>
 
-<section class="band"><div class="in two" style="align-items:start"><div><h2>Good to know</h2><p class="lead">The <a href="guide/">user guide</a> covers every shortcut and setting, and has fixes for common problems.</p></div><div>
+<section class="band"><div class="in two"><div><h2>Good to know</h2><p class="lead">The <a href="guide/">user guide</a> covers every shortcut and setting, and has fixes for common problems.</p></div><div>
 <details open><summary>Does it record what I listen to?</summary><p>No. It listens to your PC’s sound only to find the beat, and nothing is recorded or sent. Song details are looked up at Apple for covers and at LRCLIB for lyrics, and you can turn off either.</p></details>
 <details><summary>Does it get in the way of games or my work?</summary><p>Clicks pass straight through the glow. Games in exclusive full screen draw over it; borderless or windowed full screen shows it.</p></details>
-<details><summary>How do I update or remove it?</summary><p>Quit Afterglow from its tray icon and replace the old <code>Afterglow.exe</code> with the new one. Your settings stay. The guide explains <a href="guide/#update">how to remove it</a>.</p></details>
+<details><summary>How do I update or remove it?</summary><p>Quit Coverglow from its tray icon and replace the old <code>Coverglow.exe</code> with the new one. Your settings stay. The guide explains <a href="guide/#update">how to remove it</a>.</p></details>
 </div></div></section>
-<section class="band give" id="donate"><div class="in two"><div><h2>Enjoying Afterglow?</h2><p class="lead">It’s free, and every feature is included. If you’d like to support it, you can leave a tip. Donating is optional and doesn’t unlock anything.</p></div>
+
+<section class="band" id="donate"><div class="in two"><div><h2>Enjoying Coverglow?</h2><p class="lead">It’s free, and every feature is included. If you’d like to support it, you can leave a tip. Donating is optional and doesn’t unlock anything.</p></div>
 <div><a class="btn" data-give href="#donate">Donate</a><p class="small" id="nolink" hidden style="margin-top:14px">This is a preview. The button starts working once the donation link is added.</p></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in panel end"><h2>Put a song on</h2><p class="lead">The glow does the rest.</p><div class="row" style="margin-top:26px"><a class="btn" data-dl href="Coverglow-2.23.0.zip">Download for Windows</a><a class="btn dark" href="guide/">Read the user guide</a></div></div></section>
 </main>
-<footer class="band"><div class="in small"><div id="credits"><h3>Music credit</h3><p>The demo plays <a href="https://www.youtube.com/user/HinkikProductions">“Skystrike” by Hinkik</a>, shortened. License: <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>. Music powered by <a href="https://breakingcopyright.com">BreakingCopyright</a>. The cover shown with it was made for this demo and isn’t the official one.</p></div><p><a data-give href="#donate">Donate</a></p><p>Afterglow is an independent app. It isn’t made or endorsed by Spotify, YouTube, Apple or Microsoft.</p></div></footer>
+<footer class="band"><div class="in small"><div id="credits"><h3>Music credit</h3><p>The demo plays <a href="https://www.youtube.com/user/HinkikProductions">“Skystrike” by Hinkik</a>, shortened. License: <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>. Music powered by <a href="https://breakingcopyright.com">BreakingCopyright</a>. The cover shown with it was made for this demo and isn’t the official one.</p></div><p><a data-give href="#donate">Donate</a></p><p>Coverglow was called Afterglow before version 2.23.0.</p><p>Coverglow is an independent app. It isn’t made or endorsed by Spotify, YouTube, Apple or Microsoft.</p></div></footer>
+<div class="name" aria-hidden="true">Coverglow</div>
 <script>
 {
 // A web server opens a folder as a page. A preview may need the file's name.
 if(!/^http/.test(location.protocol)||/claude/.test(location.hostname))for(const a of document.querySelectorAll('a[href^="guide/"],a[href^="patch-notes/"]'))a.href=a.getAttribute('href').replace('/','/index.html');
 // The repository the downloads come from.
-const repo='tngp31/Afterglow'||(location.hostname.endsWith('.github.io')&&location.pathname.split('/')[1]?location.hostname.slice(0,-10)+'/'+location.pathname.split('/')[1]:'');
-for(const a of document.querySelectorAll('[data-dl]'))a.href=repo?`https://github.com/${repo}/releases/download/v2.22.0/Afterglow-2.22.0.zip`:'#download';
+const repo='tngp31/Coverglow'||(location.hostname.endsWith('.github.io')&&location.pathname.split('/')[1]?location.hostname.slice(0,-10)+'/'+location.pathname.split('/')[1]:'');
+for(const a of document.querySelectorAll('[data-dl]'))a.href=repo?`https://github.com/${repo}/releases/download/v2.23.0/Coverglow-2.23.0.zip`:'#download';
 document.querySelector('[data-all]').href=repo?`https://github.com/${repo}/releases`:'#download';document.getElementById('preview').hidden=!!repo;
 // Your donation page, starting with https://. While it's empty, the live site shows no donation section.
 const donate='';
@@ -131,6 +140,10 @@ else document.getElementById('nolink').hidden=false;
 // The lyric videos play only while they're on screen, and not at all for people who turn animations off.
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),seen=new IntersectionObserver(l=>{for(const {target:v,isIntersecting:on} of l)on&&!calm.matches?v.play().catch(()=>{}):v.pause()},{threshold:.2});
 document.querySelectorAll('.lyr video').forEach(v=>seen.observe(v));
+// The four styles share one picture. Choosing one gives it most of the width, and choosing it again shares it out evenly.
+const parts=[...document.querySelectorAll('#split img')],tabs=[...document.querySelectorAll('#tabs button')];let wide=-1;
+const share=i=>{wide=i===wide?-1:i;let x=0;parts.forEach((p,k)=>{p.style.setProperty('--s',x+'%');x+=wide<0?25:k===wide?76:8;p.style.setProperty('--e',x+'%');tabs[k].setAttribute('aria-pressed',k===wide)})};
+tabs.forEach((t,i)=>t.onclick=()=>share(i));share(-1);
 const svg=(x)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${x}</svg>`;
 const albums=[
 ['Neon Coast','The Demo','#ff4a90','#14a0c8',svg('<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#26165c"/><stop offset="1" stop-color="#ff488c"/></linearGradient></defs><path fill="url(#n)" d="M0 0h100v100H0z"/><circle cx="50" cy="44" r="26" fill="#ffc658"/><path d="M20 52h60v3H20zM20 59h60v3H20z" fill="#d43f8a"/><path d="M0 76q25-16 50-4t50-4v32H0z" fill="#1490b8"/><path d="M0 88q30-12 55-3t45-4v19H0z" fill="#133a78"/>')],
@@ -138,7 +151,7 @@ const albums=[
 ['Paper Whales','Low Tide Club','#2f6bff','#3fe0d0',svg('<path fill="#0f2a78" d="M0 0h100v100H0z"/><circle cx="24" cy="22" r="9" fill="#d9f6ff"/><path d="M0 70q12-7 25 0t25 0 25 0 25 0v30H0z" fill="#1c55c8"/><path d="M18 62q4-28 36-26 24 2 28 22 6-2 8-14 6 24-12 28-40 8-60-10z" fill="#3fe0d0"/><path d="M20 64q26 8 52 2-18 14-38 8-10-3-14-10z" fill="#d9fff8"/><circle cx="34" cy="54" r="2.5" fill="#0f2a78"/>')],
 ['Violet Static','Hana Reyes','#a24bff','#ff5fd0',svg('<path fill="#23104a" d="M0 0h100v100H0z"/><path d="M50 14l36 62H14z" fill="#a24bff"/><path d="M50 14l36 62H50z" fill="#7330cf"/><path d="M0 84h100v3H0zM0 91h100v3H0z" fill="#ff5fd0"/><circle cx="50" cy="56" r="11" fill="#ffd9f6"/><circle cx="50" cy="56" r="5" fill="#23104a"/>')],
 ['Skystrike','Hinkik','#c4ee3c','#0a9c94',svg('<path fill="#063c46" d="M0 0h100v100H0z"/><path d="M0 0h100L0 74z" fill="#0a7f7f"/><path d="M0 0h62L0 44z" fill="#19b3a2"/><path d="M62 6L26 55h20L34 95l42-52H54z" fill="#d6f94f"/><path d="M62 6L26 55h20l8-12z" fill="#f4ffc4"/><circle cx="82" cy="76" r="8" fill="#d6f94f"/><circle cx="16" cy="82" r="4" fill="#19b3a2"/>')]];
-const SKY=4,mon=document.getElementById('mon'),audio=document.getElementById('audio'),play=document.getElementById('play'),noplay=document.getElementById('noplay');
+const SKY=4,mon=document.getElementById('mon'),audio=document.getElementById('audio'),play=document.getElementById('play'),edge=document.getElementById('edge'),noplay=document.getElementById('noplay');
 // The strength of the beat in skystrike.mp3, 30 times a second, from 0 to 9.
 const beat='01100100010000000000000000000000000000000000000000001322221211111111543322221111114433222221165487654433222433987654433224439876544332221165443322211665987654433226549876544332266598765445444332543332225543337654433243324365443322433355544332222221112222222222225433322223222143332265543765543433222221111115433222211144387654433222443987654433225439876544332222154433222211654987654433227659876544332265498765445543332443323323226547655433333244332222222332222111133322211111111211111121113222111211211111110002222876544332222111115433322221155487654433222443987654433223329876544332222165443322211765987654433226549876544332255498765445444332543332224436557655433255433365443322544343544332222212113222222233225443322222211221222213223222221322222221111115433222222154387654433222543987654433224439876544332221155433322211765987654433226659876544332254498765444333222443322224334437654433243325454433233433243322221111111000011111000011111111111111110000';
 const pick=document.getElementById('pick'),set=i=>{const [t,by,a,b,x]=albums[i],r=document.documentElement.style;r.setProperty('--a',a);r.setProperty('--b',b);document.getElementById('art').innerHTML=x;document.getElementById('song').textContent=t;document.getElementById('by').textContent=by;mon.classList.toggle('solo',i===SKY);pick.querySelectorAll('button').forEach((e,k)=>e.setAttribute('aria-pressed',k===i))};
@@ -146,13 +159,13 @@ albums.forEach(([t,,,,x],i)=>{const e=document.createElement('button');e.type='b
 const draw=()=>{
   if(audio.paused)return;
   const at=audio.currentTime*30,k=Math.floor(at),x=+(beat[k]||0),y=+(beat[k+1]||0);
-  if(!calm.matches)mon.style.setProperty('--l',((x+(y-x)*(at-k))/9).toFixed(3));
+  const l=(x+(y-x)*(at-k))/9;if(!calm.matches){mon.style.setProperty('--l',l.toFixed(3));edge.style.opacity=(.3+.7*l).toFixed(3)}
   mon.style.setProperty('--t',(audio.currentTime/(audio.duration||31.9)*100).toFixed(1)+'%');
   requestAnimationFrame(draw)};
 const label=on=>{play.querySelector('span').textContent=on?'Stop':'Play demo';play.querySelector('path').setAttribute('d',on?'M3 3h14v14H3z':'M4 2l14 8-14 8z')};
 audio.volume=.5;
 audio.onplay=()=>{label(true);draw()};
-audio.onpause=()=>{label(false);audio.currentTime=0;mon.style.removeProperty('--l');mon.style.removeProperty('--t')};
+audio.onpause=()=>{label(false);audio.currentTime=0;mon.style.removeProperty('--l');mon.style.removeProperty('--t');edge.style.opacity=''};
 play.onclick=()=>{if(!audio.paused)return audio.pause();noplay.textContent='';set(SKY);audio.play().catch(e=>{if(e.name!=='AbortError'){label(false);noplay.textContent='The song couldn’t be played in this browser.'}})};
 }
 </script></body></html>
