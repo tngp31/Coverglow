@@ -32,7 +32,7 @@ nav{display:flex;gap:0 20px;flex-wrap:wrap}nav a{color:var(--ink);text-decoratio
 .stand{height:26px;width:20%;margin:auto;background:linear-gradient(#08070c,#1c1926);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
 .desk{height:7px;border-radius:4px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--a) 60%,#2a2636) 30% 70%,transparent)}
 .pick{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}.pick button{width:56px;height:56px;padding:0;border:2px solid #ffffff40;border-radius:12px;overflow:hidden;background:none;cursor:pointer}.pick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}.pick svg{display:block;width:100%;height:100%}.pick span{width:100%;text-align:center}
-.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}figure{margin:0}figure img{width:100%;border-radius:16px}figcaption{padding-top:8px;color:var(--dim);font-size:15px}
+.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}figure{margin:0}figure img,figure video{display:block;width:100%;height:auto;border-radius:16px}figcaption{padding-top:8px;color:var(--dim);font-size:15px}
 .cov{background:#17102b}.cov .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 dl{margin:26px 0 0;display:grid;gap:18px}dt{font:600 19px/1.3 Outfit,sans-serif}dd{margin:2px 0 0;color:var(--dim)}
@@ -40,16 +40,16 @@ dl{margin:26px 0 0;display:grid;gap:18px}dt{font:600 19px/1.3 Outfit,sans-serif}
 ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:20px}ol li{counter-increment:n;position:relative;padding-left:56px}ol li::before{content:counter(n);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:#1b0713;color:#fff;display:grid;place-items:center;font:600 18px Outfit,sans-serif}
 table{width:100%;border-collapse:collapse;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{color:var(--dim);font-size:14px}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:30px 0 26px}.notes h3 small{display:block;color:var(--dim);font-size:15px;font-weight:500}.notes ul{margin:10px 0 0;padding-left:18px;color:var(--dim)}.notes li{margin-bottom:8px}.notes li::marker{color:var(--pink)}
-.log{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 34px;padding:18px 0;border-top:1px solid var(--line)}.log h3 small{display:block;color:var(--dim);font-size:15px;font-weight:500}.log ul{margin:0;padding-left:18px;color:var(--dim)}.log li::marker{color:var(--pink)}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font:600 18px/1.35 Outfit,sans-serif}details p{color:var(--dim)}
 .give{background:radial-gradient(70% 150% at 80% 50%,color-mix(in oklab,var(--a) 50%,var(--bg)),color-mix(in oklab,var(--b) 24%,var(--bg)) 60%,var(--bg))}.give .lead{color:#dedbe9}
 code{background:#ffffff14;border-radius:6px;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}
 footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{font-weight:600}
 @media(max-width:900px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.words{font-size:3.6vw}.win{font-size:1.6vw}}
-@media(max-width:640px){.log{grid-template-columns:minmax(0,1fr)}.demo{text-align:center}.lyr,.cov .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}header nav{width:100%;justify-content:space-between;gap:0 10px}.hero{padding-top:128px}.win{font-size:9px}.screen{border-width:6px}.screen::before{filter:blur(12px)}table{font-size:14.5px}}
+@media(max-width:640px){.demo{text-align:center}.lyr,.cov .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}header nav{width:100%;justify-content:space-between;gap:0 10px}.hero{padding-top:128px}.win{font-size:9px}.screen{border-width:6px}.screen::before{filter:blur(12px)}table{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#credits h3{color:var(--ink);font-size:16px}#credits:target h3{color:var(--pink)}
 
-/* The guide's own */
+/* The guide and the patch notes */
 .top{padding:128px max(5vw,18px) 44px;background:radial-gradient(70% 160% at 72% 0,color-mix(in oklab,var(--a) 46%,var(--bg)),color-mix(in oklab,var(--b) 28%,var(--bg)) 55%,var(--bg) 92%)}.top .lead{color:#dedbe9;margin:0}
 .book{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:20px clamp(28px,5vw,72px)}
 .book details p{color:var(--ink)}.book h2{font-size:30px;margin:60px 0 14px}.book h2:first-child{margin-top:0}.book h3{font-size:18px;margin:24px 0 6px}.book ul,.book ol:not(.steps){list-style:revert;display:block;margin:0 0 16px;padding-left:22px}.book ol:not(.steps) li{padding:0}.book ol:not(.steps) li::before{content:none}.book li{margin:6px 0}.book li::marker{color:var(--pink)}
@@ -57,12 +57,13 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 .book table{margin:4px 0 20px;font-size:15.5px}.book th{color:var(--dim);font-size:14px}.book td:first-child{width:36%}.book summary{font-size:17px;padding:14px 0}.book figure{margin:20px 0}.book .g{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets";font-size:17px;display:inline-block;width:32px;vertical-align:-2px}.other .g{display:none}
 .note{background:var(--card);border-radius:14px;padding:16px 20px;margin:18px 0}.note p:last-child{margin:0}kbd{font:600 13px/1 "Segoe UI",system-ui,sans-serif;display:inline-block;padding:5px 8px;border-radius:7px;background:#25242f;border:1px solid #ffffff2e;border-bottom-width:2px;white-space:nowrap}
 .toc{display:block;position:sticky;top:30px;align-self:start;max-height:calc(100vh - 60px);overflow:hidden auto;padding-left:12px;margin-left:-12px}.toc a{display:block;color:var(--dim);text-decoration:none;padding:7px 12px;margin-left:-12px;border-radius:9px;font-size:15.5px;line-height:1.4}.toc a:hover{color:#fff;background:#ffffff12}.toc a.on{color:#fff;font-weight:600}
-@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr);gap:40px}.toc{position:static;max-height:none;padding:0;margin:0;columns:2;column-gap:24px}.toc a{margin-left:0;padding:9px 0;break-inside:avoid}}
-@media(max-width:640px){.top{padding-top:140px}.book h2{font-size:26px}}
+.versions .toc a{display:grid;grid-template-columns:62px minmax(0,1fr)}.versions h2{font-size:25px;margin:44px 0 12px}.versions h2 small{display:block;color:var(--pink);font-size:15.5px;font-weight:600;letter-spacing:0;margin-bottom:4px}.versions dl{margin:0;gap:12px}.versions dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 16px}.versions dt{font-size:15px;line-height:1.75;color:#ffb3d8}.versions dd{margin:0;color:var(--ink);max-width:66ch}
+@media(max-width:900px){.versions .toc{display:none}.book{grid-template-columns:minmax(0,1fr);gap:40px}.toc{position:static;max-height:none;padding:0;margin:0;columns:2;column-gap:24px}.toc a{margin-left:0;padding:9px 0;break-inside:avoid}}
+@media(max-width:640px){.top{padding-top:140px}.versions dl div{grid-template-columns:minmax(0,1fr);gap:0}.book h2{font-size:26px}}
 </style></head><body>
-<header><div class="in"><a class="brand" data-home href="../"><img src="../img/icon.png" alt="">Afterglow</a><nav aria-label="Main"><a data-home href="../#features">Features</a><a aria-current="page" href="#top">User guide</a><a data-home href="../#notes">Patch notes</a><a data-home href="../#download">Download</a></nav></div></header>
+<header><div class="in"><a class="brand" data-home href="../"><img src="../img/icon.png" alt="">Afterglow</a><nav aria-label="Main"><a data-home href="../#features">Features</a><a data-page href="../guide/">User guide</a><a data-page href="../patch-notes/">Patch notes</a><a data-home href="../#download">Download</a></nav></div></header>
 <main id="top"><section class="top"><div class="in"><h1>User guide</h1><p class="lead">How everything in Afterglow works. The same guide comes with the app: press <kbd>F1</kbd> in the player.</p></div></section>
-<section class="band" style="padding-top:44px"><div class="in book"><nav class="toc" aria-label="Contents"><a href="#start">Getting started</a><a href="#keys">Shortcuts</a><a href="#player">The player</a><a href="#glow">The glow</a><a href="#lyrics">Lyrics in the player</a><a href="#float">Lyrics on the desktop</a><a href="#displays">Two or more displays</a><a href="#youtube">YouTube</a><a href="#connect">Connect Spotify</a><a href="#spotify">Playlists, search and queue</a><a href="#look">Covers and backgrounds</a><a href="#fix">Fixing problems</a><a href="#update">Updating and removing</a><a href="#privacy">Privacy</a></nav><article><h2 id="start">Getting started</h2>
+<section class="band" style="padding-top:44px"><div class="in book "><nav class="toc" aria-label="Contents"><a href="#start">Getting started</a><a href="#keys">Shortcuts</a><a href="#player">The player</a><a href="#glow">The glow</a><a href="#lyrics">Lyrics in the player</a><a href="#float">Lyrics on the desktop</a><a href="#displays">Two or more displays</a><a href="#youtube">YouTube</a><a href="#connect">Connect Spotify</a><a href="#spotify">Playlists, search and queue</a><a href="#look">Covers and backgrounds</a><a href="#fix">Fixing problems</a><a href="#update">Updating and removing</a><a href="#privacy">Privacy</a></nav><article><h2 id="start">Getting started</h2>
 <ol class="steps">
 <li><b>Extract the zip, then run <code>Afterglow.exe</code>.</b> There’s nothing to install. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app isn’t signed by a registered publisher.</li>
 <li><b>Play a song in the Spotify app.</b> The glow and the player pick it up by themselves. You don’t need to sign in for this. To also see your playlists, <a href="#connect">connect Spotify</a>, which needs Premium.</li>
@@ -247,10 +248,10 @@ footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{fo
 <script>
 {
 if(!/Windows/.test(navigator.userAgent))document.documentElement.classList.add('other'); // the guide shows some of Windows' own icons
-if(!/^http/.test(location.protocol)||/claude/.test(location.hostname))for(const a of document.querySelectorAll('[data-home]'))a.href=a.getAttribute('href').replace('../','../index.html');
+if(!/^http/.test(location.protocol)||/claude/.test(location.hostname)){for(const a of document.querySelectorAll('[data-home]'))a.href=a.getAttribute('href').replace('../','../index.html');for(const a of document.querySelectorAll('[data-page]'))a.href+='index.html'}
 // Mark the topic being read in the contents.
 const links=[...document.querySelectorAll('.toc a')],heads=links.map(a=>document.getElementById(a.hash.slice(1)));
-const mark=()=>{let k=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=heads.length-1;links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+const mark=()=>{let k=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=heads.length-1;if(links[k].className)return;links.forEach((a,i)=>a.classList.toggle('on',i===k));const t=links[k].parentElement,y=links[k].offsetTop-t.offsetTop;if(y<t.scrollTop+40||y>t.scrollTop+t.clientHeight-80)t.scrollTop=y-t.clientHeight/2};
 addEventListener('scroll',mark,{passive:true});mark();
 }
 </script></body></html>
