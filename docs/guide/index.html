@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterglow user guide</title>
+<meta name="description" content="How to use Afterglow for Windows: shortcuts, the glow, lyrics, displays, YouTube, connecting Spotify, and fixes for common problems.">
+<link rel="icon" href="../img/icon.png">
+<style>
+@font-face{font-family:Outfit;src:url(../outfit.ttf);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0c0b12;--card:#17151f;--line:#ffffff1f;--ink:#f3f2f8;--dim:#b3b0c2;--pink:#ff7dbb;--a:#ff4a90;--b:#14a0c8}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.brand{font-family:Outfit,"Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:650;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:620;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:600;margin:0 0 4px}p{margin:0 0 14px;max-width:64ch}
+a{color:var(--pink)}img{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}.in{max-width:1200px;margin:auto}.lead{color:var(--dim);font-size:18px}.small{font-size:14px;color:var(--dim)}
+header{position:absolute;inset:0 0 auto;z-index:2;padding:14px max(5vw,18px)}header .in{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:650;color:#fff;text-decoration:none;margin-right:auto}.brand img{width:36px}
+nav{display:flex;gap:0 20px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:15.5px}nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:26px;background:#fff;color:#0c0b12;font-weight:650;font-size:18px;text-decoration:none}.btn:hover{background:var(--pink)}
+.hero{padding-top:112px;background:radial-gradient(75% 80% at 68% 42%,color-mix(in oklab,var(--a) 58%,var(--bg)),color-mix(in oklab,var(--b) 32%,var(--bg)) 52%,var(--bg) 88%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}.hero .lead{color:#dedbe9}.hero .small{margin-top:14px;color:#d3cfdf}
+.screen{position:relative;aspect-ratio:16/9.6;border-radius:16px;border:9px solid #08070c;background:linear-gradient(150deg,var(--b),var(--a) 90%);overflow:hidden;box-shadow:0 0 0 1px #ffffff26,0 30px 60px #0009}
+.screen::before{content:"";position:absolute;inset:5.5%  4%;background:#100e18;border-radius:20px;filter:blur(20px)}
+.win{position:absolute;left:9%;top:14%;width:35%;aspect-ratio:.82;background:color-mix(in oklab,var(--b) 26%,#121019);border-radius:12px;padding:3%;box-shadow:0 14px 34px #000a;text-align:center;font-size:clamp(9px,1.1vw,14px);line-height:1.35}
+.win svg{width:100%;border-radius:8px;display:block;margin-bottom:6%}.win b{display:block;font-family:Outfit,sans-serif;font-size:1.25em}.win i{font-style:normal;color:#cfcbdc}
+.line{height:3px;border-radius:2px;background:linear-gradient(90deg,#fff var(--t,42%),#ffffff40 var(--t,42%));margin-top:7%}
+.words{position:absolute;right:8%;top:30%;width:42%;font:600 clamp(15px,2.5vw,33px)/1.25 Outfit,sans-serif;color:#ffffff70}.words em{font-style:normal;color:#fff}.words mark{background:#fff;color:#111;padding:0 .15em}
+.screen::before{transform:scale(calc(1.03 - .1*var(--l,.3)))}.halo{position:absolute;inset:-9% max(-7%,-4vw) 8%;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:calc(.1 + .45*var(--l,.3));pointer-events:none}.mon{position:relative}
+.solo .words{display:none}.solo .win{left:32.5%}
+.play{gap:10px;border:0;cursor:pointer}.play svg{width:18px;height:18px;fill:currentColor}.demo{display:flex;align-items:center;justify-content:center;gap:12px 18px;flex-wrap:wrap;margin-top:22px}.demo p{margin:0;max-width:46ch}.hero .demo .small{margin:0}.demo a{color:#ffb3d8}
+.stand{height:26px;width:20%;margin:auto;background:linear-gradient(#08070c,#1c1926);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+.desk{height:7px;border-radius:4px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--a) 60%,#2a2636) 30% 70%,transparent)}
+.pick{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}.pick button{width:56px;height:56px;padding:0;border:2px solid #ffffff40;border-radius:12px;overflow:hidden;background:none;cursor:pointer}.pick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}.pick svg{display:block;width:100%;height:100%}.pick span{width:100%;text-align:center}
+.lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}figure{margin:0}figure img{width:100%;border-radius:16px}figcaption{padding-top:8px;color:var(--dim);font-size:15px}
+.cov{background:#17102b}.cov .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+dl{margin:26px 0 0;display:grid;gap:18px}dt{font:600 19px/1.3 Outfit,sans-serif}dd{margin:2px 0 0;color:var(--dim)}
+.get{background:var(--pink);color:#1b0713}.get a:not(.btn){color:#1b0713}.get .btn{background:#1b0713;color:#fff}.get .btn:hover{background:#000}.get .small,.get .lead{color:#3d1029}
+ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:20px}ol li{counter-increment:n;position:relative;padding-left:56px}ol li::before{content:counter(n);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:#1b0713;color:#fff;display:grid;place-items:center;font:600 18px Outfit,sans-serif}
+table{width:100%;border-collapse:collapse;margin-top:22px}th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:600}thead th{color:var(--dim);font-size:14px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:30px 0 26px}.notes h3 small{display:block;color:var(--dim);font-size:15px;font-weight:500}.notes ul{margin:10px 0 0;padding-left:18px;color:var(--dim)}.notes li{margin-bottom:8px}.notes li::marker{color:var(--pink)}
+.log{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 34px;padding:18px 0;border-top:1px solid var(--line)}.log h3 small{display:block;color:var(--dim);font-size:15px;font-weight:500}.log ul{margin:0;padding-left:18px;color:var(--dim)}.log li::marker{color:var(--pink)}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font:600 18px/1.35 Outfit,sans-serif}details p{color:var(--dim)}
+.give{background:radial-gradient(70% 150% at 80% 50%,color-mix(in oklab,var(--a) 50%,var(--bg)),color-mix(in oklab,var(--b) 24%,var(--bg)) 60%,var(--bg))}.give .lead{color:#dedbe9}
+code{background:#ffffff14;border-radius:6px;padding:2px 6px;font-size:.9em;overflow-wrap:anywhere}
+footer.band{border-top:1px solid var(--line);padding-block:30px 24px}#preview{font-weight:600}
+@media(max-width:900px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.words{font-size:3.6vw}.win{font-size:1.6vw}}
+@media(max-width:640px){.log{grid-template-columns:minmax(0,1fr)}.demo{text-align:center}.lyr,.cov .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}header nav{width:100%;justify-content:space-between;gap:0 10px}.hero{padding-top:128px}.win{font-size:9px}.screen{border-width:6px}.screen::before{filter:blur(12px)}table{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The guide's own */
+.top{padding:128px max(5vw,18px) 44px;background:radial-gradient(70% 160% at 72% 0,color-mix(in oklab,var(--a) 46%,var(--bg)),color-mix(in oklab,var(--b) 28%,var(--bg)) 55%,var(--bg) 92%)}.top .lead{color:#dedbe9;margin:0}
+.book{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:20px clamp(28px,5vw,72px)}
+.book details p{color:var(--ink)}.book h2{font-size:30px;margin:60px 0 14px}.book h2:first-child{margin-top:0}.book h3{font-size:18px;margin:24px 0 6px}.book ul,.book ol:not(.steps){list-style:revert;display:block;margin:0 0 16px;padding-left:22px}.book ol:not(.steps) li{padding:0}.book ol:not(.steps) li::before{content:none}.book li{margin:6px 0}.book li::marker{color:var(--pink)}
+.book .steps{gap:14px;margin:0 0 16px}.book .steps li{margin:0;padding-left:48px}.book .steps li::before{width:32px;height:32px;font-size:16px;background:var(--pink)}
+.book table{margin:4px 0 20px;font-size:15.5px}.book th{color:var(--dim);font-size:14px}.book td:first-child{width:36%}.book summary{font-size:17px;padding:14px 0}.book figure{margin:20px 0}.book .g{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets";font-size:17px;display:inline-block;width:32px;vertical-align:-2px}.other .g{display:none}
+.note{background:var(--card);border-radius:14px;padding:16px 20px;margin:18px 0}.note p:last-child{margin:0}kbd{font:600 13px/1 "Segoe UI",system-ui,sans-serif;display:inline-block;padding:5px 8px;border-radius:7px;background:#25242f;border:1px solid #ffffff2e;border-bottom-width:2px;white-space:nowrap}
+.toc{display:block;position:sticky;top:30px;align-self:start;max-height:calc(100vh - 60px);overflow:hidden auto;padding-left:12px;margin-left:-12px}.toc a{display:block;color:var(--dim);text-decoration:none;padding:7px 12px;margin-left:-12px;border-radius:9px;font-size:15.5px;line-height:1.4}.toc a:hover{color:#fff;background:#ffffff12}.toc a.on{color:#fff;font-weight:600}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr);gap:40px}.toc{position:static;max-height:none;padding:0;margin:0;columns:2;column-gap:24px}.toc a{margin-left:0;padding:9px 0;break-inside:avoid}}
+@media(max-width:640px){.top{padding-top:140px}.book h2{font-size:26px}}
+</style></head><body>
+<header><div class="in"><a class="brand" data-home href="../"><img src="../img/icon.png" alt="">Afterglow</a><nav aria-label="Main"><a data-home href="../#features">Features</a><a aria-current="page" href="#top">User guide</a><a data-home href="../#notes">Patch notes</a><a data-home href="../#download">Download</a></nav></div></header>
+<main id="top"><section class="top"><div class="in"><h1>User guide</h1><p class="lead">How everything in Afterglow works. The same guide comes with the app: press <kbd>F1</kbd> in the player.</p></div></section>
+<section class="band" style="padding-top:44px"><div class="in book"><nav class="toc" aria-label="Contents"><a href="#start">Getting started</a><a href="#keys">Shortcuts</a><a href="#player">The player</a><a href="#glow">The glow</a><a href="#lyrics">Lyrics in the player</a><a href="#float">Lyrics on the desktop</a><a href="#displays">Two or more displays</a><a href="#youtube">YouTube</a><a href="#connect">Connect Spotify</a><a href="#spotify">Playlists, search and queue</a><a href="#look">Covers and backgrounds</a><a href="#fix">Fixing problems</a><a href="#update">Updating and removing</a><a href="#privacy">Privacy</a></nav><article><h2 id="start">Getting started</h2>
+<ol class="steps">
+<li><b>Extract the zip, then run <code>Afterglow.exe</code>.</b> There’s nothing to install. If Windows shows a blue warning, choose <b>More info</b>, then <b>Run anyway</b>. It appears because the app isn’t signed by a registered publisher.</li>
+<li><b>Play a song in the Spotify app.</b> The glow and the player pick it up by themselves. You don’t need to sign in for this. To also see your playlists, <a href="#connect">connect Spotify</a>, which needs Premium.</li>
+<li><b>Find Afterglow in the tray,</b> next to the clock. It may be behind the small arrow. Click the icon for the player, or right-click it for the menu.</li>
+</ol>
+<div class="note"><p>Closing the player doesn’t quit Afterglow: the glow and the desktop lyrics keep running. To quit, right-click the tray icon and choose <b>Quit Afterglow</b>.</p></div>
+
+<h2 id="keys">Shortcuts</h2>
+<table><tr><th>Do this</th><th>To</th></tr>
+<tr><td><kbd>F9</kbd></td><td>Turn the desktop lyrics on or off, from any app. You can pick another key, and give each display its own.</td></tr>
+<tr><td>A key you choose</td><td>Turn the glow on or off, from any app. Pick it in <b>Settings</b>, under <b>Light</b>.</td></tr>
+<tr><td>Double-click the desktop lyrics</td><td>Move, resize or restyle them. You can pick another click.</td></tr>
+<tr><td><kbd>Ctrl</kbd> + double-click them</td><td>The same, even with a shortcut or file underneath</td></tr>
+<tr><td><kbd>F11</kbd></td><td>Enter or leave full screen in the player</td></tr>
+<tr><td>Click the cover</td><td>Enter full screen</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move 5 seconds back or forward in the song</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Turn the music up or down in the player</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close the open panel, or cancel moving the desktop lyrics</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Open this guide from the player</td></tr></table>
+
+<h2 id="player">The player</h2>
+<p>The buttons along the bottom, from left to right:</p>
+<table><tr><th>Button</th><th>What it does</th></tr>
+<tr><td><b>Lyrics</b> / <b>Cover</b></td><td>Switches between the lyrics and the album cover</td></tr>
+<tr><td><span class="g">&#xE771;</span>Lyrics settings</td><td>Styles, fonts, colors and sizes for all lyrics</td></tr>
+<tr><td><span class="g">&#xE7B3;</span>Show or hide</td><td>Keeps the song info and controls on screen, shows them when the mouse moves, or hides them at the bottom edge like a taskbar</td></tr>
+<tr><td><span class="g">&#xE713;</span>Settings</td><td>Displays, glow, covers and everything else</td></tr>
+<tr><td><span class="g">&#xE892;</span>Previous, play, next</td><td>Controls the song in Spotify</td></tr>
+<tr><td><span class="g">&#xE8B1;</span>Shuffle</td><td>Turns Spotify’s shuffle on or off. The button is white while it’s on.</td></tr>
+<tr><td><span class="g">&#xE8FD;</span>Spotify playlists</td><td>Playlists, search and queue</td></tr>
+<tr><td>Style name</td><td>Picks the cover style, or the lyric style while lyrics are showing</td></tr></table>
+<p>Click or drag the progress bar to jump to any part of the song. The <b>volume slider</b> sits right below it. It changes only the music app, not your other sounds. Click the speaker to mute.</p>
+<p>The minimize, full-screen and close buttons appear when you move the mouse to the <b>top right corner</b>.</p>
+
+<h2 id="glow">The glow</h2>
+<p>Everything here is in <b>Settings</b>, under <b>Light</b> and <b>Colours</b>.</p>
+<ul>
+<li><b>Animation:</b> Music Sync pulses with the beat. Slow drift, Gentle breathing and Still are calmer.</li>
+<li><b>On/off key</b> turns the glow on or off from any app. With two or more displays, <a href="#displays">each can have its own</a>.</li>
+<li><b>Thickness, Glow and Brightness</b> set how wide, how soft and how strong it is.</li>
+<li><b>Match the album cover</b> takes the colors from the music. Turn it off to choose your own.</li>
+<li><b>Fade out while music is paused</b> and <b>Show over full-screen videos and games</b> decide when it’s there.</li>
+</ul>
+<p>Some games use exclusive full screen, which draws over everything. Switch the game to borderless or windowed full screen to see the glow.</p>
+
+<h2 id="lyrics">Lyrics in the player</h2>
+<p>Press <b>Lyrics</b> in the player. To change how they look, press the paintbrush <span class="g" style="width:auto">&#xE771;</span> for the lyrics settings.</p>
+<figure><img src="../img/guide1.jpeg" width="1280" height="760" loading="lazy" alt="Lyrics settings with a large preview of the Butter style and the list of fonts open"><figcaption>Lyrics settings: browse with the arrows or the tiles below, then press Select.</figcaption></figure>
+<table><tr><th>Menu</th><th>What’s in it</th></tr>
+<tr><td><b>Size</b></td><td>Separate sizes for the player and the desktop</td></tr>
+<tr><td><b>Font</b></td><td>12 fonts, from modern to pixel. A few styles keep their own.</td></tr>
+<tr><td><b>Colors</b></td><td>Match the album cover, or pick your own. The text background is here too.</td></tr>
+<tr><td><b>Player</b></td><td>Lyrics alone, beside the album cover, or over a blurred cover</td></tr>
+<tr><td><b>Desktop</b></td><td>Everything about the floating lyrics</td></tr></table>
+<p><b>Basic</b> and <b>Native Design Notifications</b> have extra options: press <b>Customize</b>.</p>
+<h3>If the words are hard to read</h3>
+<p>Open <b>Colors</b> and choose a <b>Text background</b>: <b>See-through</b> or <b>Solid</b>, in any color. It puts a rounded shape behind each line. If your text color is too close to it, Afterglow makes the words lighter or darker. The phone screens keep their own cards.</p>
+<h3>If the words are early or late</h3>
+<p>Press the green Spotify button at the top of the lyrics settings and use <b>−0.1</b> and <b>+0.1</b>. This often helps with Bluetooth headphones. The same place tells you whether synced lyrics were found.</p>
+<h3>Adding your own lyrics</h3>
+<p>In <b>Settings</b>, under <b>Lyrics</b>, press <b>Open lyrics folder</b> and put in a file named <code>Artist - Title.lrc</code>. Your own files are used first.</p>
+
+<h2 id="float">Lyrics on the desktop</h2>
+<p>Press <kbd>F9</kbd>, or turn on <b>Float lyrics over the desktop</b> in Settings. The lyrics stay on top of your other windows, and you can click through them.</p>
+<h3>Moving and restyling them</h3>
+<p><b>Double-click the lyrics</b> while a song is playing. You can also choose <b>Move or resize floating lyrics…</b> from the tray menu.</p>
+<figure><img src="../img/guide2.jpeg" width="1280" height="560" loading="lazy" alt="The edit bar at the top of the screen, and lyrics in a dashed frame with a round handle on each corner"><figcaption>While editing: the bar has size, style, font, text background (the <b>A</b>), Center, Cancel and Done.</figcaption></figure>
+<ul>
+<li><b>Drag</b> anywhere to move the lyrics. They snap to the middle.</li>
+<li><b>Pull a corner</b>, or turn the mouse wheel, to resize them.</li>
+<li>Click the <b>A</b> button to switch the text background: none, see-through or solid.</li>
+<li>Press <b>Done</b> to keep the changes, or <kbd>Esc</kbd> to undo them.</li>
+</ul>
+<div class="note"><p>While you’re editing, displays with floating lyrics don’t respond to other clicks. Press <b>Done</b> or <kbd>Esc</kbd> to get them back.</p></div>
+<h3>Choose which click edits them</h3>
+<p>In the lyrics settings, under <b>Desktop</b>, find <b>Click to edit</b>. Choose one, or turn it off:</p>
+<ul>
+<li><b>Double-click:</b> the usual one.</li>
+<li><b>Double right-click:</b> left clicks always go to what’s underneath. A single right-click on the lyrics takes about half a second longer to open its menu, because Afterglow waits for a second click.</li>
+<li><b>Ctrl + click</b> or <b>Ctrl + right-click:</b> all clicks without <kbd>Ctrl</kbd> go to what’s underneath.</li>
+</ul>
+<h3>Shortcuts and files underneath</h3>
+<p>If a desktop shortcut or a file is under the pointer, a double-click opens that instead. To edit the lyrics there, hold <kbd>Ctrl</kbd> while you double-click, or choose another click.</p>
+
+<h2 id="displays">Two or more displays</h2>
+<p>At the top of <b>Settings</b>, each display has one switch for the glow and one for the floating lyrics.</p>
+<h3>A key for each display</h3>
+<p>Function keys can turn the glow and the lyrics on or off, on one display or on all of them. Choose them in <b>Settings</b>:</p>
+<ul>
+<li><b>Glow:</b> under <b>Light</b>. No key is set at first.</li>
+<li><b>Desktop lyrics:</b> under <b>Lyrics</b>, or in the lyrics settings under <b>Desktop</b>.</li>
+</ul>
+<p>For example, <kbd>F7</kbd> can turn the glow on or off on one display and <kbd>F8</kbd> on the other.</p>
+<p>The key for <b>All displays</b> turns it off everywhere and back on where it was. Each key does one thing, so choosing a key that’s in use moves it.</p>
+<h3>A look for each display</h3>
+<p>Each display can also have lyrics of its own:</p>
+<ul>
+<li><b>Position and size:</b> double-click the lyrics on one display and move them. The others stay put.</li>
+<li><b>Style, font and text background:</b> change them in the edit bar, for that display only.</li>
+<li><b>Colors and the rest:</b> open the lyrics settings and pick a display above the <b>Select</b> button. <b>Everywhere</b> changes the player and all displays at once.</li>
+</ul>
+<p>A yellow dot marks a display with a look of its own. <b>Reset</b> makes it match the others again.</p>
+
+<h2 id="youtube">YouTube</h2>
+<p>Afterglow only reacts to Spotify at first. To let YouTube in too, open <b>Settings</b> and turn on <b>Also react to YouTube</b>, under <b>Where and when</b>. The glow, the cover, the lyrics and the playback buttons then follow the video. Other sites stay out.</p>
+<ul>
+<li><b>Keep the YouTube tab in front when you start a video.</b> Windows only tells Afterglow which browser is playing, not which site, so it looks for the video’s title on your open windows. Once it has recognized YouTube, you can switch to another tab.</li>
+<li><b>Spotify comes first.</b> If both are playing, Afterglow follows Spotify.</li>
+<li><b>The picture</b> starts out blurry and turns sharp within a few seconds, once Afterglow has read which video is in the tab. If you switched tabs straight away, that happens when you return to it.</li>
+<li><b>Lyrics</b> appear when the video is as long as the song itself. Music videos with an intro or extra scenes often have none.</li>
+<li><b>Volume:</b> the slider changes the whole browser, not just the one tab.</li>
+</ul>
+
+<h2 id="connect">Connect Spotify</h2>
+<div class="note"><p><b>You need Spotify Premium.</b> Spotify requires a paid Premium account for this connection. It won’t work with a free account.</p>
+<p>Only playlists, search and the queue need it. The glow, the cover, the lyrics and the playback buttons work without connecting.</p></div>
+<p>You set this up once, and it takes about five minutes. Spotify asks you to register an “app” of your own, which is free and only takes a name. It’s how Afterglow gets permission to show your playlists.</p>
+<ol class="steps">
+<li><b>Open the Spotify panel.</b> In the player, press the <b>Spotify playlists</b> button <span class="g" style="width:auto">&#xE8FD;</span> at the bottom, next to the cover styles. Keep the panel open, because you’ll copy from it and paste into it.</li>
+<li><b>Go to Spotify’s developer site.</b> Press <b>Open developer site</b>, or go to <a href="https://developer.spotify.com/dashboard">developer.spotify.com/dashboard</a>. Log in with your usual Spotify account, the one with Premium, and accept the terms if you’re asked.</li>
+<li><b>Create the app.</b> Choose <b>Create app</b>. Any name and description will do, such as “My Afterglow”.</li>
+<li><b>Add the Redirect URI.</b> In Afterglow, press <b>Copy</b>. Paste the address into <b>Redirect URIs</b> on Spotify’s page and press <b>Add</b>. It has to be exactly this: <code>http://127.0.0.1:43117/callback</code></li>
+<li><b>Save.</b> If you’re asked which APIs you’ll use, tick <b>Web API</b>. Accept the terms and press <b>Save</b>.</li>
+<li><b>Copy the Client ID.</b> It’s on your new app’s page or in its <b>Settings</b>: 32 letters and numbers. You don’t need the client secret, so leave it hidden and never share it.</li>
+<li><b>Connect.</b> Paste the Client ID into Afterglow and press <b>Connect</b>. Your browser opens a Spotify page. Press <b>Agree</b>, then return to Afterglow. Your playlists are there.</li>
+</ol>
+<figure style="max-width:616px"><img src="../img/guide3.webp" width="616" height="420" loading="lazy" alt="The Connect Spotify panel, with the address to copy and a box for the Client ID"><figcaption>The Connect Spotify panel in the player</figcaption></figure>
+<p>You sign in on Spotify’s own page, so Afterglow never sees your password. To undo it, choose <b>Disconnect from Spotify</b> at the bottom of the panel.</p>
+<h3>If it doesn’t connect</h3>
+<details><summary>Spotify says the redirect URI is wrong (“INVALID_CLIENT” or “not matching”)</summary><p>Open your app’s <b>Settings</b> on the developer site and compare the Redirect URI with the one in Afterglow. Every character must match, including <code>http</code> without an “s”. Use the numbers, not “localhost”. Save, then press <b>Connect</b> again.</p></details>
+<details><summary>“Spotify needs Premium for this” or “Spotify refused”</summary><p>Check that your account has Premium, and that you made the app with that same account. If someone else made the app, they need to add you under <b>User Management</b> on its page. Spotify allows up to five other people.</p></details>
+<details><summary>“That doesn’t look like a Client ID”</summary><p>Copy it again from your app’s page. A common mix-up is copying the app’s name or the client secret instead.</p></details>
+<details><summary>“Open Spotify on this PC, then try again”</summary><p>Afterglow controls the Spotify app and doesn’t play music itself. Open Spotify, play any song for a moment, then try again.</p></details>
+<details><summary>“Sign-in took too long”, or the browser page didn’t open</summary><p>Press <b>Connect</b> again and finish on the page that opens in your browser. If it still doesn’t work, restart your PC and try once more.</p></details>
+
+<h2 id="spotify">Playlists, search and queue</h2>
+<p>Press <span class="g" style="width:auto">&#xE8FD;</span> in the player. This part needs <b>Spotify Premium</b> and has to be <a href="#connect">connected to your account</a> first.</p>
+<ul>
+<li><b>Playlists:</b> open one and click a song to play it.</li>
+<li><b>Search:</b> finds songs, artists, albums and playlists.</li>
+<li><b>Queue:</b> shows what’s next. Press <b>+</b> beside a song to add it. Removing or reordering songs only works in Spotify itself.</li>
+</ul>
+<p>Spotify only shares the songs of playlists you own or help edit. You can still start other playlists with <b>Play</b>.</p>
+
+<h2 id="look">Covers and backgrounds</h2>
+<p>These are in <b>Settings</b>, under <b>Cover and background</b>.</p>
+<ul>
+<li><b>Cover style:</b> Original, Dots, Code, Light bulbs, Cross-stitch, Blurred or No cover.</li>
+<li><b>Background:</b> your own picture, GIF or video behind the player. Afterglow uses the file where it is, so don’t move or delete it.</li>
+<li><b>Extend the cover edge to edge in full screen</b> fills the whole screen with the cover.</li>
+<li><b>Find sharper covers online</b> replaces the small picture Spotify or your browser gives Windows.</li>
+</ul>
+
+<h2 id="fix">Fixing problems</h2>
+<details><summary>Nothing happens when I play music</summary><p>Use the Spotify desktop app. For <a href="#youtube">YouTube</a>, turn on <b>Also react to YouTube</b> and bring its tab to the front once. For any other player, turn off <b>Only react to the Spotify app</b> in Settings.</p></details>
+<details><summary>The glow is missing</summary><p>Check <b>Light up the screen edges</b> in Settings and the display’s own <b>Glow</b> switch. It also fades out while music is paused, unless you turn that off.</p></details>
+<details><summary>The music is too quiet, or the volume slider is missing</summary><p>Spotify has a volume slider of its own, and the two add up. If music is quiet with Afterglow’s slider all the way up, turn up Spotify’s. The slider only appears while Windows lists the music app as playing sound on this PC, so it’s hidden when Spotify plays on a phone or speaker.</p></details>
+<details><summary>There are no lyrics for a song</summary><p>Not every song has synced lyrics, and instrumentals have none. You can add your own <code>.lrc</code> file.</p></details>
+<details><summary>Double-clicking the desktop lyrics does nothing</summary><p>They only react while music is playing and words are showing. Check under <b>Click to edit</b> in the lyrics settings that you haven’t picked another click. If there’s a shortcut or file underneath, hold <kbd>Ctrl</kbd>. The tray menu always works: <b>Move or resize floating lyrics…</b></p></details>
+<details><summary>I can’t click anything on a display</summary><p>You may still be editing the lyrics. Press <kbd>Esc</kbd>. If that doesn’t help, press <kbd>F9</kbd> to turn the desktop lyrics off, and check that you have the latest version.</p></details>
+<details><summary>F9 doesn’t work, or another app needs it</summary><p>Choose a different key in <b>Settings</b>, under <b>Lyrics</b>, or set it to none.</p></details>
+<details><summary>Only the Basic lyrics work</summary><p>The animated styles need Microsoft’s free WebView2 Runtime. Windows 11 and most Windows 10 PCs already have it. If yours doesn’t, download it from Microsoft and start Afterglow again.</p></details>
+<details><summary>Something else went wrong</summary><p>Afterglow writes errors to <code>log.txt</code>. To find it, press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>%AppData%\Afterglow</code> and press Enter.</p></details>
+
+<h2 id="update">Updating and removing</h2>
+<ol class="steps">
+<li><b>Quit the old version</b> from the tray icon. Closing the player isn’t enough.</li>
+<li><b>Extract the new zip</b> and run <code>Afterglow.exe</code> from the new folder. Your settings carry over.</li>
+<li><b>Check the version</b> at the top of Settings, then delete the old folder. If you pinned Afterglow to the taskbar, pin the new one.</li>
+</ol>
+<p><b>To remove Afterglow,</b> turn off <b>Start with Windows</b> in Settings, quit it, and delete its folder. To erase your settings too, delete <code>%AppData%\Afterglow</code> and <code>%LocalAppData%\Afterglow</code>. Your own lyrics files are in the first one, so save them before you do.</p>
+
+<h2 id="privacy">Privacy</h2>
+<ul>
+<li>Music Sync listens to your PC’s sound to find the beat. Nothing is recorded or sent.</li>
+<li>To find covers, the song’s title, artist and album go to Apple’s music search. To find lyrics, those and the song’s length go to LRCLIB. You can turn off either one in Settings.</li>
+<li>To recognize YouTube, Afterglow reads the titles of your open windows. They’re only compared on this PC, never stored or sent. From a YouTube tab it also reads the address, to load that video’s picture from YouTube. You can turn that off with <b>Find sharper covers online</b>. While lyrics are showing, a video’s title is looked up on LRCLIB like a song’s.</li>
+<li>If you connect Spotify, your sign-in is stored encrypted on this PC.</li>
+</ul>
+</article></div></section></main>
+<footer class="band"><div class="in small"><p>Afterglow is an independent app. It isn’t made or endorsed by Spotify, YouTube, Apple or Microsoft.</p></div></footer>
+<script>
+{
+if(!/Windows/.test(navigator.userAgent))document.documentElement.classList.add('other'); // the guide shows some of Windows' own icons
+if(!/^http/.test(location.protocol)||/claude/.test(location.hostname))for(const a of document.querySelectorAll('[data-home]'))a.href=a.getAttribute('href').replace('../','../index.html');
+// Mark the topic being read in the contents.
+const links=[...document.querySelectorAll('.toc a')],heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const mark=()=>{let k=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=heads.length-1;links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',mark,{passive:true});mark();
+}
+</script></body></html>

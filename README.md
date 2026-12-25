@@ -26,9 +26,9 @@ Afterglow stays in the system tray, by the clock. Press **F1** in the player for
 - **Your own background** for the player: a picture, GIF or video.
 
 <p>
-<img src="docs/img/l_notifications.webp" width="32%" alt="Lyrics arriving as phone notifications">
-<img src="docs/img/l_web.webp" width="32%" alt="Lyrics strung along a spider's web">
-<img src="docs/img/l_butter.webp" width="32%" alt="Short phrases with icons">
+<img src="docs/img/a_notifications.webp" width="32%" alt="Lyrics arriving as phone notifications">
+<img src="docs/img/a_web.webp" width="32%" alt="Lyrics strung along a spider's web">
+<img src="docs/img/a_butter.webp" width="32%" alt="Short phrases with icons">
 </p>
 
 ## What each part needs
