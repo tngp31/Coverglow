@@ -41,8 +41,12 @@ header nav{display:flex}header nav a{display:flex;align-items:center;color:var(-
 .pick{display:flex;gap:10px}.pick button{width:54px;height:54px;padding:0;border:2px solid #ffffff40;border-radius:14px;overflow:hidden;background:none;cursor:pointer}.pick button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #fff}.pick svg{display:block;width:100%;height:100%}
 figure{margin:0}figcaption{padding-top:12px;color:var(--dim);font-size:15px}
 .lyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(30px,4vw,54px)}.lyr figure{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}.lyr video{width:100%}.lyr figcaption{padding:18px 22px 22px}.lyr b{display:block;font:620 19px/1.3 Outfit,sans-serif;color:var(--ink)}
-.split{position:relative;aspect-ratio:2/1;border-radius:28px;overflow:hidden;margin-top:clamp(30px,4vw,54px);background:var(--card)}.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--e)) 0 var(--s));transition:clip-path .55s cubic-bezier(.3,.8,.3,1)}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.tabs button{flex:1 1 130px;min-height:52px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 17px Outfit,sans-serif;cursor:pointer}.tabs button:hover{background:var(--card2)}.tabs button[aria-pressed=true]{background:#fff;color:#000}
+.cmp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split{position:relative;--x:50%;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--card)}.split img{position:absolute;inset:0;width:100%;height:100%}.split>img{opacity:0;transition:opacity .3s}.split>img.on{opacity:1}
+.split div{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}.split span{position:absolute;top:16px;left:16px;padding:6px 13px;border-radius:16px;background:#000000b8;color:#fff;font:600 15px/1.35 Outfit,sans-serif}.split>span{left:auto;right:16px}
+.split i{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px #0009;pointer-events:none}.split i svg{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff}
+.split input{position:absolute;top:0;left:-24px;width:calc(100% + 48px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none;background:none}.split input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:2000px}.split input::-moz-range-thumb{width:48px;height:100%;border:0}.split input:focus-visible~i svg{outline:3px solid var(--pink);outline-offset:3px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}.tabs button{min-height:56px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:600 17px Outfit,sans-serif;cursor:pointer}.tabs button:hover{background:var(--card2)}.tabs button[aria-pressed=true]{background:#fff;color:#000}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .shot{margin-top:clamp(30px,4vw,54px)}.shot img{width:100%;border-radius:28px;border:1px solid var(--line)}
 dl{margin:30px 0 0;display:grid;gap:20px}dt{font:620 19px/1.3 Outfit,sans-serif}dd{margin:4px 0 0;color:var(--dim)}.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.four div{border-top:1px solid #ffffff3d;padding-top:16px}
@@ -56,9 +60,9 @@ code{background:#ffffff1c;border-radius:6px;padding:2px 6px;font-size:.9em;overf
 footer.band{border-top:1px solid var(--line);padding-block:36px 40px}#preview{font-weight:600}
 .name{overflow:hidden;text-align:center;font:780 21vw/.8 Outfit,sans-serif;letter-spacing:-.055em;padding-top:4vw;margin-bottom:-3.6vw;background:linear-gradient(#ffffff2e,#ffffff00 82%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 #credits h3{color:var(--ink);font-size:16px}#credits:target h3{color:var(--pink)}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.lyr,.four{grid-template-columns:repeat(2,minmax(0,1fr))}header nav a{padding:0 16px}header nav a:last-child{padding:0 20px}}
-@media(max-width:640px){header{position:relative}html{scroll-padding-top:20px}header .in{flex-wrap:wrap;height:auto;padding:0}.brand{padding:12px 18px}header nav{width:100%;border-top:1px solid var(--line)}header nav a,header nav a:last-child{flex:1 1 auto;justify-content:center;padding:13px 8px;font-size:15px}header nav a:first-child{border-left:0}.lyr{gap:10px}.lyr figure{border-radius:16px}.lyr figcaption{padding:12px 13px 15px;font-size:14px;line-height:1.45}.lyr b{font-size:16px}.split{aspect-ratio:1/1;border-radius:20px}.shot img{border-radius:14px}.panel{border-radius:22px}#download .panel{padding:26px 18px}.screen::before{filter:blur(12px)}.win{left:6%;top:9%;width:38%}.win i{display:none}.solo .win{left:31%}.words{width:45%;right:5%}table{font-size:14.5px}.row .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.split img{transition:none}}
+@media(max-width:900px){.two,.cmp{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr);gap:26px}.lyr,.four{grid-template-columns:repeat(2,minmax(0,1fr))}header nav a{padding:0 16px}header nav a:last-child{padding:0 20px}}
+@media(max-width:640px){header{position:relative}html{scroll-padding-top:20px}header .in{flex-wrap:wrap;height:auto;padding:0}.brand{padding:12px 18px}header nav{width:100%;border-top:1px solid var(--line)}header nav a,header nav a:last-child{flex:1 1 auto;justify-content:center;padding:13px 8px;font-size:15px}header nav a:first-child{border-left:0}.lyr{gap:10px}.lyr figure{border-radius:16px}.lyr figcaption{padding:12px 13px 15px;font-size:14px;line-height:1.45}.lyr b{font-size:16px}.split{border-radius:20px}.shot img{border-radius:14px}.panel{border-radius:22px}#download .panel{padding:26px 18px}.screen::before{filter:blur(12px)}.win{left:6%;top:9%;width:38%}.win i{display:none}.solo .win{left:31%}.words{width:45%;right:5%}table{font-size:14.5px}.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.split>img{transition:none}}
 </style></head><body>
 <div class="edge" id="edge" aria-hidden="true"></div>
 <header><div class="in"><a class="brand" href="#top"><img src="img/icon.png" alt="">Coverglow</a><nav aria-label="Main"><a href="#features">Features</a><a href="guide/">User guide</a><a href="patch-notes/">Patch notes</a><a href="#download">Download</a></nav></div></header>
@@ -83,9 +87,10 @@ footer.band{border-top:1px solid var(--line);padding-block:36px 40px}#preview{fo
 <figure><video muted loop playsinline preload="none" width="720" height="600" poster="img/l_constellation.webp" aria-label="Words joined up like stars"><source src="img/constellation.webm" type="video/webm"><source src="img/constellation.mp4" type="video/mp4"></video><figcaption><b>Constellation</b>Every word is a star in the line.</figcaption></figure>
 </div></div></section>
 
-<section class="band"><div class="in"><h2>One cover, redrawn as you watch</h2><p class="lead">Leave it as it is, blur it, or have it redrawn piece by piece. It answers to the beat and your mouse, and can fill the screen from edge to edge.</p>
-<div class="split" id="split"><img src="img/dots.webp" width="880" height="880" loading="lazy" alt="Close-up of a sunset cover, split between four styles: dots, code characters, light bulbs and cross-stitch"><img src="img/code.webp" width="880" height="880" loading="lazy" alt=""><img src="img/bulbs.webp" width="880" height="880" loading="lazy" alt=""><img src="img/crossstitch.webp" width="880" height="880" loading="lazy" alt=""></div>
-<div class="tabs" id="tabs" role="group" aria-label="Show more of one style"><button type="button">Dots</button><button type="button">Code</button><button type="button">Light bulbs</button><button type="button">Cross-stitch</button></div></div></section>
+<section class="band"><div class="in cmp">
+<div class="split" id="split"><img class=on src="img/dots.webp?2" width="1280" height="1280" loading="lazy" alt=""><img src="img/code.webp?2" width="1280" height="1280" loading="lazy" alt=""><img src="img/bulbs.webp?2" width="1280" height="1280" loading="lazy" alt=""><img src="img/crossstitch.webp?2" width="1280" height="1280" loading="lazy" alt=""><span id="look">Dots</span><div><img src="img/original.webp" width="1280" height="1280" loading="lazy" alt="An album cover with a striped sun setting behind blue hills"><span>Original</span></div><input type="range" id="slide" min="0" max="100" step="0.1" value="50" aria-label="How much of the original cover to show"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 16l-8 8 8 8M29 16l8 8-8 8" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+<div><h2>One cover, redrawn as you watch</h2><p class="lead">Leave it as it is, blur it, or have it redrawn piece by piece. It answers to the beat and your mouse, and can fill the screen from edge to edge.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Cover style"><button type="button" aria-pressed="true">Dots</button><button type="button" aria-pressed="false">Code</button><button type="button" aria-pressed="false">Light bulbs</button><button type="button" aria-pressed="false">Cross-stitch</button></div><p class="small" style="margin-top:16px">Pick a style, then drag across the cover to compare it with the original.</p></div></div></section>
 
 <section class="band"><div class="in"><h2>Set it up your way</h2><p class="lead">Settings open right in the player, with a live preview of what you’re changing.</p>
 <figure class="shot"><img src="img/settings.jpg" width="1280" height="760" loading="lazy" alt="The lyrics settings, with a large preview and a list of fonts"></figure>
@@ -97,7 +102,7 @@ footer.band{border-top:1px solid var(--line);padding-block:36px 40px}#preview{fo
 </dl></div></section>
 
 <section class="band" id="download"><div class="in panel two"><div><h2>Nothing to install</h2><p class="lead">The zip holds the app, the user guide and the patch notes.</p>
-<p style="margin-top:26px"><a class="btn" data-dl href="Coverglow-2.23.0.zip">Download 2.23.0, 96 MB</a></p><p class="small"><a data-all href="#download">All versions and the source code</a></p><p id="preview" hidden>This is a preview. The download starts working once the site is on GitHub.</p></div>
+<p style="margin-top:26px"><a class="btn" data-dl href="Coverglow-2.23.0.zip">Download for Windows</a></p><p class="small">Version 2.23.0. Zip file, 96 MB.</p><p class="small"><a data-all href="#download">All versions and the source code</a></p><p id="preview" hidden>This is a preview. The download starts working once the site is on GitHub.</p></div>
 <ol><li><h3>Extract the zip</h3>Right-click it in your Downloads folder and choose <b>Extract All</b>.</li>
 <li><h3>Run Coverglow.exe</h3>Windows may show a blue warning, because the app isn’t signed by a registered publisher. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
 <li><h3>Play a song in Spotify</h3>The glow starts by itself. Coverglow stays by the clock, in the system tray.</li></ol></div></section>
@@ -130,7 +135,7 @@ footer.band{border-top:1px solid var(--line);padding-block:36px 40px}#preview{fo
 if(!/^http/.test(location.protocol)||/claude/.test(location.hostname))for(const a of document.querySelectorAll('a[href^="guide/"],a[href^="patch-notes/"]'))a.href=a.getAttribute('href').replace('/','/index.html');
 // The repository the downloads come from.
 const repo='tngp31/Coverglow'||(location.hostname.endsWith('.github.io')&&location.pathname.split('/')[1]?location.hostname.slice(0,-10)+'/'+location.pathname.split('/')[1]:'');
-for(const a of document.querySelectorAll('[data-dl]'))a.href=repo?`https://github.com/${repo}/releases/download/v2.23.0/Coverglow-2.23.0.zip`:'#download';
+for(const a of document.querySelectorAll('[data-dl]'))a.href=repo?`https://github.com/${repo}/releases/latest/download/Coverglow-2.23.0.zip`:'#download';
 document.querySelector('[data-all]').href=repo?`https://github.com/${repo}/releases`:'#download';document.getElementById('preview').hidden=!!repo;
 // Your donation page, starting with https://. While it's empty, the live site shows no donation section.
 const donate='';
@@ -140,10 +145,10 @@ else document.getElementById('nolink').hidden=false;
 // The lyric videos play only while they're on screen, and not at all for people who turn animations off.
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),seen=new IntersectionObserver(l=>{for(const {target:v,isIntersecting:on} of l)on&&!calm.matches?v.play().catch(()=>{}):v.pause()},{threshold:.2});
 document.querySelectorAll('.lyr video').forEach(v=>seen.observe(v));
-// The four styles share one picture. Choosing one gives it most of the width, and choosing it again shares it out evenly.
-const parts=[...document.querySelectorAll('#split img')],tabs=[...document.querySelectorAll('#tabs button')];let wide=-1;
-const share=i=>{wide=i===wide?-1:i;let x=0;parts.forEach((p,k)=>{p.style.setProperty('--s',x+'%');x+=wide<0?25:k===wide?76:8;p.style.setProperty('--e',x+'%');tabs[k].setAttribute('aria-pressed',k===wide)})};
-tabs.forEach((t,i)=>t.onclick=()=>share(i));share(-1);
+// The cover: buttons choose the style, and the slider compares it with the original.
+const split=document.getElementById('split'),slide=document.getElementById('slide'),looks=split.querySelectorAll(':scope>img'),tabs=document.querySelectorAll('#tabs button');
+slide.oninput=()=>split.style.setProperty('--x',slide.value+'%');slide.oninput();
+tabs.forEach((t,i)=>t.onclick=()=>{looks.forEach((e,k)=>e.classList.toggle('on',k===i));tabs.forEach((e,k)=>e.setAttribute('aria-pressed',k===i));document.getElementById('look').textContent=t.textContent});
 const svg=(x)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${x}</svg>`;
 const albums=[
 ['Neon Coast','The Demo','#ff4a90','#14a0c8',svg('<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#26165c"/><stop offset="1" stop-color="#ff488c"/></linearGradient></defs><path fill="url(#n)" d="M0 0h100v100H0z"/><circle cx="50" cy="44" r="26" fill="#ffc658"/><path d="M20 52h60v3H20zM20 59h60v3H20z" fill="#d43f8a"/><path d="M0 76q25-16 50-4t50-4v32H0z" fill="#1490b8"/><path d="M0 88q30-12 55-3t45-4v19H0z" fill="#133a78"/>')],
