@@ -9,7 +9,7 @@ Coverglow is a Windows app that lights up the edges of your screen in the colors
 ## Install
 
 1. On the download page, choose the zip named `Coverglow-` and a version number. The ones called "Source code" don't contain the app.
-2. Right-click the zip, choose **Extract All**, and run `Coverglow.exe`. There's nothing to install.
+2. Right-click the zip, choose **Extract All**, and run `Coverglow.exe`.
 3. Windows may show a blue warning, because the app isn't signed by a registered publisher. Choose **More info**, then **Run anyway**.
 4. Play a song in the Spotify app. The glow starts by itself.
 
